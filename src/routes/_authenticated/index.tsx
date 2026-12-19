@@ -2,19 +2,11 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { GlobalSearch, useQuickActions } from "@/components/empire/AppShell";
+import { UpcomingEvents } from "@/components/empire/integrations";
 import { useChecklist } from "@/components/empire/Checklist";
 import { Activity, CalendarDays, Github, SquareCheck, Send, Terminal, Zap } from "lucide-react";
 
-import {
-  Disconnected,
-  Empty,
-  Panel,
-  PinStrip,
-  SourceTag,
-  StatCard,
-  stamp,
-  Tag,
-} from "@/components/empire/ui";
+import { Empty, Panel, PinStrip, SourceTag, StatCard, stamp, Tag } from "@/components/empire/ui";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useDb, useRows } from "@/lib/empire/db";
@@ -251,10 +243,7 @@ function HomePage() {
 
       <div className="grid gap-3 lg:grid-cols-3">
         <Panel title="Upcoming Events" icon={CalendarDays}>
-          <Disconnected
-            name="Google Calendar"
-            hint="Events and client calls appear here once Calendar is connected. See Settings → Integrations."
-          />
+          <UpcomingEvents />
         </Panel>
         <Panel title="Recent Activity" icon={Activity}>
           {activity.length === 0 ? (

@@ -3,6 +3,9 @@
   "private": true,
   "sideEffects": false,
   "type": "module",
+  "prettier": {
+    "printWidth": 100
+  },
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",

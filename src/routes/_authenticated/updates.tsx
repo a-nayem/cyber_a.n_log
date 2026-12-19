@@ -12,6 +12,7 @@ import {
   stamp,
   Tag,
 } from "@/components/empire/ui";
+import { GithubInbox, ReplyQueue, UpcomingEvents } from "@/components/empire/integrations";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -23,6 +24,7 @@ import {
 import { useDb, useRows } from "@/lib/empire/db";
 import { useGithub, type GhIssue } from "@/lib/empire/github";
 import { pageHead } from "@/lib/empire/head";
+import { useIntegrationStatus } from "@/lib/empire/integrations";
 import { useSettings } from "@/lib/empire/settings";
 import { cn } from "@/lib/utils";
 
@@ -34,6 +36,8 @@ export const Route = createFileRoute("/_authenticated/updates")({
 function UpdatesPage() {
   const { settings } = useSettings();
   const u = settings.githubUsername;
+  const integrations = useIntegrationStatus();
+  const googleOn = Boolean(integrations.data?.google.connected);
   const gh = useGithub<{ items: GhIssue[] }>(
     u
       ? `/search/issues?q=${encodeURIComponent(`involves:${u} is:open`)}&sort=updated&order=desc&per_page=30`
@@ -100,12 +104,18 @@ function UpdatesPage() {
           )}
         </p>
         <p className="flex items-center gap-2">
-          <span className="size-1.5 rounded-full bg-muted-foreground" aria-hidden />
-          Gmail: not connected
+          <span
+            className={cn("size-1.5 rounded-full", googleOn ? "bg-success" : "bg-muted-foreground")}
+            aria-hidden
+          />
+          Gmail: {googleOn ? "connected" : "not connected"}
         </p>
         <p className="flex items-center gap-2">
-          <span className="size-1.5 rounded-full bg-muted-foreground" aria-hidden />
-          Google Calendar: not connected
+          <span
+            className={cn("size-1.5 rounded-full", googleOn ? "bg-success" : "bg-muted-foreground")}
+            aria-hidden
+          />
+          Google Calendar: {googleOn ? "connected" : "not connected"}
         </p>
       </section>
 
@@ -222,28 +232,22 @@ function UpdatesPage() {
           )}
           <p className="mt-2 text-[11px] text-muted-foreground">
             Shows open pull requests and issues that involve you, from GitHub's public data. Your
-            private notification inbox needs a signed-in GitHub connection, which is not set up.
+            private notification inbox is in its own panel on the right.
           </p>
         </Panel>
 
         <div className="space-y-4">
-          <Panel title="Gmail — client and recruiter replies">
-            <Disconnected
-              name="Gmail"
-              hint="Filtered client and recruiter replies will appear here once Gmail is connected."
-            />
+          <Panel title="Gmail — waiting for your reply" aside={<SourceTag source="Gmail" />}>
+            <ReplyQueue />
           </Panel>
-          <Panel title="Reply-needed queue">
-            <Disconnected
-              name="Gmail"
-              hint="Emails waiting for your reply are listed here once Gmail is connected."
-            />
+          <Panel title="GitHub — notification inbox" aside={<SourceTag source="GitHub" />}>
+            <GithubInbox />
           </Panel>
-          <Panel title="Google Calendar — events and reminders">
-            <Disconnected
-              name="Google Calendar"
-              hint="Upcoming events and reminders will appear here once Calendar is connected."
-            />
+          <Panel
+            title="Google Calendar — events and reminders"
+            aside={<SourceTag source="Calendar" />}
+          >
+            <UpcomingEvents limit={10} />
           </Panel>
           <p className="text-xs text-muted-foreground">
             Connection status for every source is in{" "}

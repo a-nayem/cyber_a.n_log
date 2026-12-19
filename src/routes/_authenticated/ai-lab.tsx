@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Checklist } from "@/components/empire/Checklist";
+import { AiUsagePanel } from "@/components/empire/integrations";
 import { CrudSection, type Column } from "@/components/empire/CrudSection";
 import { PageHeader, Panel, SourceTag, Tag } from "@/components/empire/ui";
 import { Button } from "@/components/ui/button";
@@ -89,7 +90,12 @@ function AiLabPage() {
             role="tab"
             type="button"
             aria-selected={tab === k}
-            onClick={() => navigate({ to: ".", search: k === "experiments" ? {} : { tab: k } })}
+            onClick={() =>
+              navigate({
+                to: ".",
+                search: k === "experiments" ? {} : { tab: k },
+              })
+            }
             className={cn(
               "h-9 rounded-full px-5 text-sm transition-colors",
               tab === k
@@ -109,28 +115,40 @@ function AiLabPage() {
           fields={evaluationFields}
           orderBy="run_on"
           empty="No evaluation results recorded yet. Add the numbers from a real evaluation run."
-          toolbar={
-            <span>· usage and cost from providers appear only when a provider is connected</span>
-          }
+          toolbar={<span>· provider usage and cost are on the Models and providers tab</span>}
           columns={[
             { key: "run_on", label: "Date", mono: true },
             { key: "system", label: "System" },
             { key: "version", label: "Version", mono: true },
-            { key: "pass_rate", label: "Pass rate", mono: true, render: num("pass_rate", "%") },
+            {
+              key: "pass_rate",
+              label: "Pass rate",
+              mono: true,
+              render: num("pass_rate", "%"),
+            },
             {
               key: "failure_rate",
               label: "Failure rate",
               mono: true,
               render: num("failure_rate", "%"),
             },
-            { key: "latency_ms", label: "Latency", mono: true, render: num("latency_ms", " ms") },
+            {
+              key: "latency_ms",
+              label: "Latency",
+              mono: true,
+              render: num("latency_ms", " ms"),
+            },
             {
               key: "cost_per_task",
               label: "Cost / task",
               mono: true,
               render: num("cost_per_task", " USD"),
             },
-            { key: "source", label: "Source", render: () => <SourceTag source="manual" /> },
+            {
+              key: "source",
+              label: "Source",
+              render: () => <SourceTag source="manual" />,
+            },
             { key: "notes", label: "Notes", wide: true },
           ]}
         />
@@ -174,20 +192,25 @@ function AiLabPage() {
         />
       ) : null}
       {tab === "models" ? (
-        <CrudSection
-          table="lab_items"
-          noun="model"
-          fields={labItemFields("Model", "Provider")}
-          filter={(r) => r["kind"] === "model"}
-          defaults={{ kind: "model" }}
-          empty="No models recorded. Add the models and providers you use, with endpoint references and configuration notes."
-          columns={[
-            { key: "title", label: "Model", mono: true },
-            { key: "subtitle", label: "Provider" },
-            { key: "url", label: "Endpoint reference", render: link },
-            { key: "notes", label: "Configuration notes", wide: true },
-          ]}
-        />
+        <div className="space-y-4">
+          <Panel title="Provider usage and cost" aside={<SourceTag source="OpenAI" />}>
+            <AiUsagePanel />
+          </Panel>
+          <CrudSection
+            table="lab_items"
+            noun="model"
+            fields={labItemFields("Model", "Provider")}
+            filter={(r) => r["kind"] === "model"}
+            defaults={{ kind: "model" }}
+            empty="No models recorded. Add the models and providers you use, with endpoint references and configuration notes."
+            columns={[
+              { key: "title", label: "Model", mono: true },
+              { key: "subtitle", label: "Provider" },
+              { key: "url", label: "Endpoint reference", render: link },
+              { key: "notes", label: "Configuration notes", wide: true },
+            ]}
+          />
+        </div>
       ) : null}
       {tab === "workflows" ? (
         <CrudSection
@@ -201,7 +224,11 @@ function AiLabPage() {
             { key: "title", label: "Agent or workflow" },
             { key: "subtitle", label: "Framework" },
             { key: "url", label: "Reference", render: link },
-            { key: "notes", label: "Configuration and execution notes", wide: true },
+            {
+              key: "notes",
+              label: "Configuration and execution notes",
+              wide: true,
+            },
           ]}
         />
       ) : null}

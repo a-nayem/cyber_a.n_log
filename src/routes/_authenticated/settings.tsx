@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 import { NAV } from "@/components/empire/AppShell";
@@ -19,6 +20,8 @@ import { db } from "@/lib/empire/db";
 import { PAGES, pinFields } from "@/lib/empire/fields";
 import { normalizeGithubUsername, useGithub, type GhUser } from "@/lib/empire/github";
 import { pageHead } from "@/lib/empire/head";
+import { useIntegrationStatus } from "@/lib/empire/integrations";
+import { disconnectGoogle, startGoogleConnect } from "@/lib/empire/integrations.functions";
 import { useSettings } from "@/lib/empire/settings";
 import type { Settings } from "@/lib/empire/seed";
 import { cn } from "@/lib/utils";
@@ -35,9 +38,13 @@ const TABS = [
 type Tab = (typeof TABS)[number][0];
 
 export const Route = createFileRoute("/_authenticated/settings")({
-  validateSearch: (s: Record<string, unknown>): { tab?: Tab } => {
+  validateSearch: (s: Record<string, unknown>): { tab?: Tab; google?: string } => {
     const t = s["tab"];
-    return TABS.some(([k]) => k === t) ? { tab: t as Tab } : {};
+    const g = typeof s["google"] === "string" ? s["google"] : undefined;
+    return {
+      ...(TABS.some(([k]) => k === t) ? { tab: t as Tab } : {}),
+      ...(g ? { google: g } : {}),
+    };
   },
   head: () => pageHead("Settings", "Appearance, navigation, pins, targets, integrations and data."),
   component: SettingsPage,
@@ -150,9 +157,54 @@ function SettingsPage() {
     s.githubRefreshMinutes,
   );
 
+  const qc = useQueryClient();
+  const integrations = useIntegrationStatus();
+  const [busy, setBusy] = useState(false);
+  const google = integrations.data?.google;
+
+  useEffect(() => {
+    if (!search.google) return;
+    const messages: Record<string, string> = {
+      connected: "Google connected.",
+      denied: "Google access was not approved.",
+      invalid: "The Google sign-in link expired. Try connecting again.",
+      failed: "Google connected but the connection could not be saved. Check the server logs.",
+    };
+    const text = messages[search.google];
+    if (text) (search.google === "connected" ? toast.success : toast.error)(text);
+    void qc.invalidateQueries({ queryKey: ["integrations"] });
+    void navigate({ search: { tab: "integrations" }, replace: true });
+  }, [search.google, qc, navigate]);
+
+  const connectGoogle = async () => {
+    setBusy(true);
+    try {
+      const { url } = await startGoogleConnect();
+      window.location.assign(url);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Could not start Google sign-in.");
+      setBusy(false);
+    }
+  };
+
+  const removeGoogle = async () => {
+    setBusy(true);
+    try {
+      await disconnectGoogle();
+      await qc.invalidateQueries({ queryKey: ["integrations"] });
+      toast.success("Google disconnected.");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Could not disconnect Google.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const exportAll = async () => {
     setExporting(true);
-    const out: Record<string, unknown> = { exported_at: new Date().toISOString() };
+    const out: Record<string, unknown> = {
+      exported_at: new Date().toISOString(),
+    };
     for (const t of EXPORT_TABLES) {
       const rows: unknown[] = [];
       for (let from = 0; ; from += 1000) {
@@ -201,7 +253,12 @@ function SettingsPage() {
               role="tab"
               type="button"
               aria-selected={tab === k}
-              onClick={() => navigate({ to: ".", search: k === "appearance" ? {} : { tab: k } })}
+              onClick={() =>
+                navigate({
+                  to: ".",
+                  search: k === "appearance" ? {} : { tab: k },
+                })
+              }
               className={cn(
                 "h-9 rounded-full px-4 text-left text-sm whitespace-nowrap transition-colors",
                 tab === k
@@ -425,7 +482,7 @@ function SettingsPage() {
                   !s.githubUsername
                     ? "Not connected. Enter a username to read its public activity."
                     : profile.isSuccess
-                      ? `Connected to the public profile @${profile.data.login}. Private repositories and the notification inbox are not included.`
+                      ? `Connected to the public profile @${profile.data.login}. Private notifications use the server token below.`
                       : profile.isError
                         ? profile.error.message
                         : "Checking…"
@@ -466,19 +523,72 @@ function SettingsPage() {
                   ) : null}
                 </div>
               </Field>
-              {[
-                ["Gmail", "Client and recruiter replies and the reply-needed queue."],
-                ["Google Calendar", "Upcoming events and client calls on Home and Updates."],
-                ["AI providers", "Real usage and cost figures for the AI Lab."],
-              ].map(([name, what]) => (
+              <Field
+                label="GitHub notification inbox"
+                hint={
+                  integrations.data?.github.configured
+                    ? "Private notifications are read with the GITHUB_TOKEN set on the server."
+                    : "Set GITHUB_TOKEN on the server (classic token with the notifications scope) to show your private inbox on Updates."
+                }
+              >
+                <Tag tone={integrations.data?.github.configured ? "success" : "muted"}>
+                  {integrations.data?.github.configured ? "connected" : "not connected"}
+                </Tag>
+              </Field>
+              {(["Gmail", "Google Calendar"] as const).map((name) => (
                 <Field
                   key={name}
-                  label={name ?? ""}
-                  hint={`${what} This connection has not been set up yet.`}
+                  label={name}
+                  hint={
+                    name === "Gmail"
+                      ? "Read-only. Lists conversations waiting for your reply on Updates."
+                      : "Read-only. Shows upcoming events on Home and Updates."
+                  }
                 >
-                  <Tag>not connected</Tag>
+                  <div className="flex items-center gap-2">
+                    <Tag tone={google?.connected ? "success" : "muted"}>
+                      {integrations.isLoading
+                        ? "checking"
+                        : google?.connected
+                          ? google.email
+                            ? `connected · ${google.email}`
+                            : "connected"
+                          : google && !google.configured
+                            ? "server keys missing"
+                            : "not connected"}
+                    </Tag>
+                    {google?.connected ? (
+                      <Button size="sm" variant="outline" disabled={busy} onClick={removeGoogle}>
+                        Disconnect
+                      </Button>
+                    ) : google?.configured ? (
+                      <Button size="sm" disabled={busy} onClick={connectGoogle}>
+                        Connect Google
+                      </Button>
+                    ) : null}
+                  </div>
                 </Field>
               ))}
+              {google && !google.configured ? (
+                <p className="py-2 text-xs text-muted-foreground">
+                  Set GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and APP_URL on the server to enable the
+                  Google connection. Steps are in INTEGRATIONS.md.
+                </p>
+              ) : null}
+              <Field
+                label="AI providers"
+                hint="Real spend from the OpenAI and Anthropic admin APIs. Shown on AI Lab under Models and providers."
+              >
+                <div className="flex items-center gap-2">
+                  <Tag tone={integrations.data?.openai.configured ? "success" : "muted"}>
+                    OpenAI {integrations.data?.openai.configured ? "connected" : "not connected"}
+                  </Tag>
+                  <Tag tone={integrations.data?.anthropic.configured ? "success" : "muted"}>
+                    Anthropic{" "}
+                    {integrations.data?.anthropic.configured ? "connected" : "not connected"}
+                  </Tag>
+                </div>
+              </Field>
             </Panel>
           ) : null}
 

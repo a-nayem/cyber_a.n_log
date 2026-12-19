@@ -150,11 +150,15 @@ export function Tag({
 }
 
 /** Marks information that comes from GitHub rather than being typed in by hand. */
-export function SourceTag({ source }: { source: "GitHub" | "manual" }) {
+export function SourceTag({
+  source,
+}: {
+  source: "GitHub" | "Gmail" | "Calendar" | "OpenAI" | "Anthropic" | "manual";
+}) {
   return (
     <Tag>
       <span className="font-mono text-[10px] tracking-wide uppercase">
-        {source === "GitHub" ? "GitHub" : "Manual"}
+        {source === "manual" ? "Manual" : source}
       </span>
     </Tag>
   );
