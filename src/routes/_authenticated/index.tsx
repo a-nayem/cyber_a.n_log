@@ -8,11 +8,11 @@ import { Activity, CalendarDays, Github, SquareCheck, Send, Terminal, Zap } from
 import { Disconnected, Empty, Panel, PinStrip, SourceTag, StatCard, stamp, Tag } from "@/components/empire/ui";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { lovable } from "@/integrations/lovable-client";
 import { useDb, useRows } from "@/lib/empire/db";
 import { describeEvent, useGithub, type GhEvent } from "@/lib/empire/github";
 import { pageHead } from "@/lib/empire/head";
 import { dayProgress, furthestBehind, needsDiagnostic, sprintInfo, ymd, type WeeklyMetric } from "@/lib/empire/metrics";
+import { useSession } from "@/lib/empire/session";
 import { useSettings } from "@/lib/empire/settings";
 import { useWeeklyMetrics } from "@/lib/empire/useMetrics";
 
@@ -108,7 +108,7 @@ function Focus({ metrics, started }: { metrics: WeeklyMetric[]; started: boolean
 
 function HomePage() {
   const { settings } = useSettings();
-  const { data: session } = lovable.auth.useSession();
+  const { data: session } = useSession();
   const tasks = useRows("tasks");
   const daily = useChecklist("daily");
   const week = useWeeklyMetrics();

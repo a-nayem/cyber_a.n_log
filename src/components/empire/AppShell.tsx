@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Link, useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { format } from "date-fns";
 import {
   BrainCircuit, Bell, ChartNoAxesCombined, Command as CommandIcon, Crown, FolderKanban, GraduationCap, LayoutDashboard, Menu,
@@ -13,10 +13,11 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { Starfield } from "@/components/empire/Starfield";
-import { lovable } from "@/integrations/lovable-client";
+import { supabase } from "@/integrations/supabase/client";
 import { useDb, useRows, type Values } from "@/lib/empire/db";
 import { experimentFields, leadFields, taskFields } from "@/lib/empire/fields";
 import { resolveSearch, ymd } from "@/lib/empire/metrics";
+import { useSession } from "@/lib/empire/session";
 import { useSettings } from "@/lib/empire/settings";
 import { cn } from "@/lib/utils";
 import { RecordDialog } from "./RecordDialog";
@@ -118,8 +119,7 @@ function NavLinks({ collapsed, onNavigate, bottom = false }: { collapsed: boolea
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { settings, save, failed } = useSettings();
-  const { data: session } = lovable.auth.useSession();
-  const router = useRouter();
+  const { data: session } = useSession();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const d = useDb();
@@ -264,18 +264,13 @@ export function AppShell({ children }: { children: ReactNode }) {
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
-                    onSelect={() => {
-                      const { error } = lovable.auth.openAccount({ locale: "en" });
-                      if (error) toast.error("The account page could not be opened. Allow pop-ups and try again.");
-                    }}
-                  >
-                    Manage account
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
                     onSelect={async () => {
-                      const { error } = await lovable.auth.signOut({ callbackURL: "/auth" });
-                      if (error) toast.error("Sign-out did not finish. Try again.");
-                      await router.invalidate();
+                      const { error } = await supabase.auth.signOut();
+                      if (error) {
+                        toast.error("Sign-out did not finish. Try again.");
+                        return;
+                      }
+                      await navigate({ to: "/auth", replace: true });
                     }}
                   >
                     Sign out

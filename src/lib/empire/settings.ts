@@ -1,9 +1,9 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
-import { lovable } from "@/integrations/lovable-client";
 import { db } from "./db";
 import { DEFAULT_SETTINGS, seedAccount, type Settings } from "./seed";
+import { useSession } from "./session";
 
 function merge(raw: unknown): Settings {
   const r = (raw && typeof raw === "object" ? raw : {}) as Partial<Settings>;
@@ -16,7 +16,7 @@ function merge(raw: unknown): Settings {
 }
 
 export function useSettings() {
-  const { data: session } = lovable.auth.useSession();
+  const { data: session } = useSession();
   const qc = useQueryClient();
   const query = useQuery({
     queryKey: ["user_settings"],

@@ -10,21 +10,9 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
-import { AuthSessionProvider } from "@lovable.dev/lovable-auth-js";
-import { createServerFn } from "@tanstack/react-start";
-
 import { Toaster } from "@/components/ui/sonner";
-import { lovable } from "@/integrations/lovable-client";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-
-const getClientSessionFn = createServerFn({ method: "GET" }).handler(async () => {
-  const { getRequest, setResponseHeader } = await import("@tanstack/react-start/server");
-  const { lovable: lovableServer } = await import("@/integrations/lovable.server");
-  setResponseHeader("Cache-Control", "private, no-store");
-  const request = getRequest();
-  return request ? lovableServer.auth.getClientSession({ request }) : null;
-});
 
 function NotFoundComponent() {
   return (
@@ -88,12 +76,6 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   headers: () => ({ "Cache-Control": "private, no-store" }),
-  beforeLoad: async () => ({
-    session: await getClientSessionFn().catch((error) => {
-      console.error("Failed to load the session", error);
-      return null;
-    }),
-  }),
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -143,15 +125,13 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient, session } = Route.useRouteContext();
+  const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <AuthSessionProvider client={lovable.auth} session={session}>
-        <Outlet />
-        <Toaster />
-      </AuthSessionProvider>
+      <Outlet />
+      <Toaster />
     </QueryClientProvider>
   );
 }

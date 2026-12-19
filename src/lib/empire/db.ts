@@ -2,9 +2,9 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
-import { lovable } from "@/integrations/lovable-client";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import { useSession } from "./session";
 
 export type TableName = keyof Database["public"]["Tables"];
 export type Row<T extends TableName> = Database["public"]["Tables"][T]["Row"];
@@ -14,7 +14,7 @@ export type Values = Record<string, unknown>;
 export const db = supabase as unknown as SupabaseClient;
 
 export function useRows<T extends TableName>(table: T, orderBy = "created_at", ascending = true) {
-  const { data: session } = lovable.auth.useSession();
+  const { data: session } = useSession();
   return useQuery({
     queryKey: [table],
     enabled: !!session,
