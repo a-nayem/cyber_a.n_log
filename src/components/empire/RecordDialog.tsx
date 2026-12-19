@@ -2,10 +2,23 @@ import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import type { Field } from "@/lib/empire/fields";
 import type { Values } from "@/lib/empire/db";
@@ -16,7 +29,12 @@ function toForm(fields: Field[], initial: Values): Record<string, string> {
   const out: Record<string, string> = {};
   for (const f of fields) {
     const v = initial[f.name];
-    out[f.name] = v === null || v === undefined ? (f.type === "select" ? (f.options?.[0]?.value ?? "") : "") : String(v);
+    out[f.name] =
+      v === null || v === undefined
+        ? f.type === "select"
+          ? (f.options?.[0]?.value ?? "")
+          : ""
+        : String(v);
   }
   return out;
 }
@@ -33,7 +51,8 @@ function fromForm(fields: Field[], form: Record<string, string>): Values | strin
     } else if (f.type === "date") out[f.name] = raw === "" ? null : raw;
     else if (f.type === "bool") out[f.name] = raw === "true";
     else if (f.type === "url") {
-      if (raw !== "" && !/^https?:\/\/\S+$/i.test(raw)) return `${f.label} must start with http:// or https://`;
+      if (raw !== "" && !/^https?:\/\/\S+$/i.test(raw))
+        return `${f.label} must start with http:// or https://`;
       out[f.name] = raw;
     } else if (f.type === "select" && f.name.endsWith("_id")) out[f.name] = raw === "" ? null : raw;
     else out[f.name] = raw.slice(0, 5000);
@@ -51,7 +70,15 @@ interface Props {
   onDelete?: (() => Promise<void> | void) | undefined;
 }
 
-export function RecordDialog({ open, onOpenChange, title, fields, initial, onSubmit, onDelete }: Props) {
+export function RecordDialog({
+  open,
+  onOpenChange,
+  title,
+  fields,
+  initial,
+  onSubmit,
+  onDelete,
+}: Props) {
   const [form, setForm] = useState<Record<string, string>>({});
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -95,7 +122,11 @@ export function RecordDialog({ open, onOpenChange, title, fields, initial, onSub
               <div key={f.name} className={f.half ? "col-span-2 sm:col-span-1" : "col-span-2"}>
                 {f.type === "bool" ? (
                   <div className="flex items-center gap-2 pt-1">
-                    <Checkbox id={id} checked={value === "true"} onCheckedChange={(c) => set(f.name, c === true ? "true" : "false")} />
+                    <Checkbox
+                      id={id}
+                      checked={value === "true"}
+                      onCheckedChange={(c) => set(f.name, c === true ? "true" : "false")}
+                    />
                     <Label htmlFor={id}>{f.label}</Label>
                   </div>
                 ) : (
@@ -104,9 +135,17 @@ export function RecordDialog({ open, onOpenChange, title, fields, initial, onSub
                       {f.label}
                     </Label>
                     {f.type === "textarea" ? (
-                      <Textarea id={id} rows={3} value={value} onChange={(e) => set(f.name, e.target.value)} />
+                      <Textarea
+                        id={id}
+                        rows={3}
+                        value={value}
+                        onChange={(e) => set(f.name, e.target.value)}
+                      />
                     ) : f.type === "select" ? (
-                      <Select value={value === "" ? EMPTY : value} onValueChange={(v) => set(f.name, v === EMPTY ? "" : v)}>
+                      <Select
+                        value={value === "" ? EMPTY : value}
+                        onValueChange={(v) => set(f.name, v === EMPTY ? "" : v)}
+                      >
                         <SelectTrigger id={id} className="h-9">
                           <SelectValue />
                         </SelectTrigger>

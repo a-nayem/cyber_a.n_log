@@ -36,7 +36,15 @@ export const DEFAULT_SETTINGS: Settings = {
   language: "en",
   sprintStart: "2026-12-20",
   sprintEnd: "2027-01-20",
-  targets: { security_lab: 21, outreach: 35, content: 1, commits: 7, ai_build: 7, study: 7, academics: 7 },
+  targets: {
+    security_lab: 21,
+    outreach: 35,
+    content: 1,
+    commits: 7,
+    ai_build: 7,
+    study: 7,
+    academics: 7,
+  },
   baselines: { followers: 4, stars: 2 },
   githubUsername: "a-nayem",
   githubRefreshMinutes: 15,
@@ -93,8 +101,20 @@ const PORTFOLIO = [
   "Distribution activity",
 ];
 
-export const PROJECT_PROOF = ["Public source code", "Architecture README", "Tests", "Evaluation results", "Demo link"];
-export const ACADEMIC_ITEMS = ["Assignments", "Quizzes", "Midterm preparation", "Final preparation", "Compressed notes"];
+export const PROJECT_PROOF = [
+  "Public source code",
+  "Architecture README",
+  "Tests",
+  "Evaluation results",
+  "Demo link",
+];
+export const ACADEMIC_ITEMS = [
+  "Assignments",
+  "Quizzes",
+  "Midterm preparation",
+  "Final preparation",
+  "Compressed notes",
+];
 
 const PROJECTS: [string, boolean][] = [
   ["Trisien", true],
@@ -133,7 +153,12 @@ export async function seedAccount(): Promise<boolean> {
   );
   await insert(
     "tasks",
-    RECURRING.map(([title, category]) => ({ title, category, due_date: today, recurrence_rule: "daily" })),
+    RECURRING.map(([title, category]) => ({
+      title,
+      category,
+      due_date: today,
+      recurrence_rule: "daily",
+    })),
   );
   const checklist: Values[] = [
     ...DAILY.map(([title, metric_key], i) => ({ kind: "daily", title, metric_key, sort_order: i })),
@@ -144,9 +169,16 @@ export async function seedAccount(): Promise<boolean> {
     PROJECTS.map(([name, is_flagship], i) => ({ name, is_flagship, sort_order: i })),
   );
   projects.forEach((p, pi) => {
-    PROJECT_PROOF.forEach((title, i) => checklist.push({ kind: "project_proof", parent_id: p.id, title, sort_order: i }));
+    PROJECT_PROOF.forEach((title, i) =>
+      checklist.push({ kind: "project_proof", parent_id: p.id, title, sort_order: i }),
+    );
     if (PROJECTS[pi]?.[1]) {
-      checklist.push({ kind: "project_proof", parent_id: p.id, title: "Security controls note", sort_order: 9 });
+      checklist.push({
+        kind: "project_proof",
+        parent_id: p.id,
+        title: "Security controls note",
+        sort_order: 9,
+      });
     }
   });
   const courses = await insert(
@@ -154,7 +186,9 @@ export async function seedAccount(): Promise<boolean> {
     COURSES.map((code, i) => ({ code, sort_order: i })),
   );
   courses.forEach((c) =>
-    ACADEMIC_ITEMS.forEach((title, i) => checklist.push({ kind: "academic", parent_id: c.id, title, sort_order: i })),
+    ACADEMIC_ITEMS.forEach((title, i) =>
+      checklist.push({ kind: "academic", parent_id: c.id, title, sort_order: i }),
+    ),
   );
   // Every row in one insert must carry the same keys.
   await insert(

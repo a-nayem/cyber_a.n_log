@@ -23,17 +23,33 @@ export function useChecklist(kind: string, parentId?: string, group?: string) {
   const completions = useRows("checklist_completions", "completed_at");
   const today = ymd(new Date());
   const list = (items.data ?? []).filter(
-    (i) => i.kind === kind && (parentId === undefined || i.parent_id === parentId) && (group === undefined || i.group_label === group),
+    (i) =>
+      i.kind === kind &&
+      (parentId === undefined || i.parent_id === parentId) &&
+      (group === undefined || i.group_label === group),
   );
   const isDone = (i: Row<"checklist_items">) =>
     kind === "daily"
       ? (completions.data ?? []).some((c) => c.item_id === i.id && c.completed_on === today)
       : i.completed_at !== null;
   const done = list.filter(isDone).length;
-  return { list, isDone, done, total: list.length, completions: completions.data ?? [], loading: items.isLoading };
+  return {
+    list,
+    isDone,
+    done,
+    total: list.length,
+    completions: completions.data ?? [],
+    loading: items.isLoading,
+  };
 }
 
-export function Checklist({ kind, parentId, group, detailLabel = "Notes", addPlaceholder = "Add item" }: Props) {
+export function Checklist({
+  kind,
+  parentId,
+  group,
+  detailLabel = "Notes",
+  addPlaceholder = "Add item",
+}: Props) {
   const { list, isDone, completions, loading } = useChecklist(kind, parentId, group);
   const { toggle } = useChecklistActions();
   const d = useDb();
@@ -64,13 +80,26 @@ export function Checklist({ kind, parentId, group, detailLabel = "Notes", addPla
           const last = history[history.length - 1];
           const id = `cl-${item.id}`;
           return (
-            <li key={item.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-2 py-1.5">
-              <Checkbox id={id} className="mt-0.5" checked={done} onCheckedChange={() => toggle(item, done)} />
+            <li
+              key={item.id}
+              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-2 py-1.5"
+            >
+              <Checkbox
+                id={id}
+                className="mt-0.5"
+                checked={done}
+                onCheckedChange={() => toggle(item, done)}
+              />
               <div className="min-w-0">
-                <label htmlFor={id} className={done ? "text-sm text-muted-foreground line-through" : "text-sm"}>
+                <label
+                  htmlFor={id}
+                  className={done ? "text-sm text-muted-foreground line-through" : "text-sm"}
+                >
                   {item.title}
                 </label>
-                {item.detail ? <p className="text-xs whitespace-pre-wrap text-muted-foreground">{item.detail}</p> : null}
+                {item.detail ? (
+                  <p className="text-xs whitespace-pre-wrap text-muted-foreground">{item.detail}</p>
+                ) : null}
                 {last ? (
                   <p className="font-mono text-[11px] text-muted-foreground">
                     {done ? "done" : "last done"} {stamp(last.completed_at)}
@@ -79,10 +108,20 @@ export function Checklist({ kind, parentId, group, detailLabel = "Notes", addPla
                 ) : null}
               </div>
               <div className="flex shrink-0 gap-0.5">
-                <button type="button" aria-label={`Edit ${item.title}`} onClick={() => setEditing(item)} className="rounded p-1 text-muted-foreground hover:bg-accent hover:text-foreground">
+                <button
+                  type="button"
+                  aria-label={`Edit ${item.title}`}
+                  onClick={() => setEditing(item)}
+                  className="rounded p-1 text-muted-foreground hover:bg-accent hover:text-foreground"
+                >
                   <Pencil className="size-3" />
                 </button>
-                <button type="button" aria-label={`Remove ${item.title}`} onClick={() => d.remove("checklist_items", item.id)} className="rounded p-1 text-muted-foreground hover:bg-accent hover:text-destructive">
+                <button
+                  type="button"
+                  aria-label={`Remove ${item.title}`}
+                  onClick={() => d.remove("checklist_items", item.id)}
+                  className="rounded p-1 text-muted-foreground hover:bg-accent hover:text-destructive"
+                >
                   <X className="size-3" />
                 </button>
               </div>
@@ -92,7 +131,13 @@ export function Checklist({ kind, parentId, group, detailLabel = "Notes", addPla
       </ul>
       <form onSubmit={add} className="mt-2 flex items-center gap-1.5">
         <Plus className="size-3.5 shrink-0 text-muted-foreground" />
-        <Input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={addPlaceholder} aria-label={addPlaceholder} className="h-7 border-0 px-1 shadow-none" />
+        <Input
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          placeholder={addPlaceholder}
+          aria-label={addPlaceholder}
+          className="h-7 border-0 px-1 shadow-none"
+        />
       </form>
       <RecordDialog
         open={editing !== null}

@@ -70,8 +70,6 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-
-
 /*
  * EMPIRE - Graphite Engineering Workspace.
  * Layered, mostly solid surfaces: workspace (deepest) < sidebar < panels < popovers, with an inset
@@ -80,7 +78,6 @@
  * green/amber/red mean status and nothing else. Cards (bg-card) are transparent frosted glass
  * over the workspace; floating layers (bg-popover) are a denser glass. The app is dark-only.
  */
-
 
 /*
  * EMPIRE - Helios look.
@@ -103,7 +100,7 @@
   --card-foreground: oklch(0.956 0.006 334);
   --popover: oklch(0.15 0.008 315 / 0.94);
   --popover-foreground: oklch(0.956 0.006 334);
-  --primary: oklch(0.777 0.079 328);                 /* mauve */
+  --primary: oklch(0.777 0.079 328); /* mauve */
   --primary-foreground: oklch(0.183 0.022 323);
   --secondary: oklch(0.208 0.013 315);
   --secondary-foreground: oklch(0.956 0.006 334);
@@ -115,27 +112,45 @@
   --destructive-foreground: oklch(0.17 0.02 16);
   --success: oklch(0.788 0.152 155);
   --warning: oklch(0.805 0.121 79);
-  --violet: oklch(0.708 0.147 295);                  /* AI context only */
+  --violet: oklch(0.708 0.147 295); /* AI context only */
   --border: oklch(1 0 0 / 0.09);
-  --input: oklch(0.88 0.012 330 / 0.55);             /* outline pill border */
+  --input: oklch(0.88 0.012 330 / 0.55); /* outline pill border */
   --ring: oklch(0.777 0.079 328);
   --sidebar: oklch(0.11 0.007 309);
   --field: oklch(0.105 0.006 309 / 0.9);
   --hover: oklch(0.236 0.016 318);
-  --tile: oklch(0.19 0.012 310 / 0.9);               /* nested tiles inside cards */
+  --tile: oklch(0.19 0.012 310 / 0.9); /* nested tiles inside cards */
   --frame-a: oklch(0.393 0.014 340);
   --frame-b: oklch(0.273 0.011 338);
   --brand-a: color-mix(in oklab, var(--primary) 82%, black);
   --brand-b: color-mix(in oklab, var(--primary) 38%, black);
 }
 
-.dark[data-accent="purple"] { --primary: oklch(0.74 0.12 295); --ring: oklch(0.74 0.12 295); }
-.dark[data-accent="teal"] { --primary: oklch(0.78 0.09 195); --ring: oklch(0.78 0.09 195); }
-.dark[data-accent="slate"] { --primary: oklch(0.82 0.02 258); --ring: oklch(0.82 0.02 258); }
-.dark[data-bg="charcoal"] { --frame-a: oklch(0.34 0.004 260); --frame-b: oklch(0.24 0.004 260); --background: oklch(0.14 0.003 260); }
+.dark[data-accent="purple"] {
+  --primary: oklch(0.74 0.12 295);
+  --ring: oklch(0.74 0.12 295);
+}
+.dark[data-accent="teal"] {
+  --primary: oklch(0.78 0.09 195);
+  --ring: oklch(0.78 0.09 195);
+}
+.dark[data-accent="slate"] {
+  --primary: oklch(0.82 0.02 258);
+  --ring: oklch(0.82 0.02 258);
+}
+.dark[data-bg="charcoal"] {
+  --frame-a: oklch(0.34 0.004 260);
+  --frame-b: oklch(0.24 0.004 260);
+  --background: oklch(0.14 0.003 260);
+}
 
-html { font-size: 14px; background: var(--background); }
-html[data-density="comfortable"] { font-size: 15.5px; }
+html {
+  font-size: 14px;
+  background: var(--background);
+}
+html[data-density="comfortable"] {
+  font-size: 15.5px;
+}
 html[data-anim="off"] *,
 html[data-anim="off"] *::before,
 html[data-anim="off"] *::after {
@@ -144,7 +159,9 @@ html[data-anim="off"] *::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
     animation: none !important;
     scroll-behavior: auto !important;
@@ -156,7 +173,11 @@ html[data-anim="off"] *::after {
 /** Mauve gradient fill: active pills, active tabs, primary actions. */
 @utility brand-fill {
   color: var(--primary-foreground);
-  background-image: linear-gradient(135deg, color-mix(in oklab, var(--primary) 92%, white), var(--brand-a));
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--primary) 92%, white),
+    var(--brand-a)
+  );
   border: 1px solid oklch(1 0 0 / 0.14);
   box-shadow: 0 6px 18px -8px color-mix(in oklab, var(--primary) 70%, transparent);
 }
@@ -164,7 +185,12 @@ html[data-anim="off"] *::after {
 /** Active pill that sits on a dark surface (nav, selected tab): mauve fading to the right. */
 @utility brand-fade {
   color: var(--foreground);
-  background-image: linear-gradient(90deg, var(--brand-a) 0%, color-mix(in oklab, var(--brand-b) 70%, transparent) 55%, transparent 100%);
+  background-image: linear-gradient(
+    90deg,
+    var(--brand-a) 0%,
+    color-mix(in oklab, var(--brand-b) 70%, transparent) 55%,
+    transparent 100%
+  );
 }
 
 /** Dark pill: idle tab / round icon button. */
@@ -181,25 +207,43 @@ html[data-anim="off"] *::after {
 
 /** Soft mauve glow in a card corner. */
 @utility glow {
-  background-image: radial-gradient(120% 100% at 0% 0%, color-mix(in oklab, var(--primary) 20%, transparent), transparent 62%);
+  background-image: radial-gradient(
+    120% 100% at 0% 0%,
+    color-mix(in oklab, var(--primary) 20%, transparent),
+    transparent 62%
+  );
 }
 @utility glow-soft {
-  background-image: radial-gradient(110% 90% at 0% 0%, color-mix(in oklab, var(--primary) 9%, transparent), transparent 60%);
+  background-image: radial-gradient(
+    110% 90% at 0% 0%,
+    color-mix(in oklab, var(--primary) 9%, transparent),
+    transparent 60%
+  );
 }
 
 /** The frosted grey frame that holds the whole app. */
 @utility app-frame {
   background-image: linear-gradient(150deg, var(--frame-a), var(--frame-b));
   border: 1px solid oklch(1 0 0 / 0.1);
-  box-shadow: 0 30px 80px -20px oklch(0 0 0 / 0.8), inset 0 1px 0 oklch(1 0 0 / 0.12);
+  box-shadow:
+    0 30px 80px -20px oklch(0 0 0 / 0.8),
+    inset 0 1px 0 oklch(1 0 0 / 0.12);
 }
 
 /** Page behind the frame: black with a faint mauve vignette. */
 @utility page-backdrop {
   background-color: var(--background);
   background-image:
-    radial-gradient(60rem 36rem at 0% 100%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 70%),
-    radial-gradient(50rem 30rem at 100% 0%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 70%);
+    radial-gradient(
+      60rem 36rem at 0% 100%,
+      color-mix(in oklab, var(--primary) 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      50rem 30rem at 100% 0%,
+      color-mix(in oklab, var(--primary) 10%, transparent),
+      transparent 70%
+    );
 }
 
 /** Inset field surface for inputs, selects and tracks. */
@@ -220,7 +264,9 @@ html[data-anim="off"] *::after {
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
+  * {
+    border-color: var(--color-border);
+  }
 
   body {
     background-color: var(--color-background);
@@ -229,11 +275,20 @@ html[data-anim="off"] *::after {
     -webkit-font-smoothing: antialiased;
   }
 
-  .font-mono, .tabular-nums, table { font-variant-numeric: tabular-nums; }
+  .font-mono,
+  .tabular-nums,
+  table {
+    font-variant-numeric: tabular-nums;
+  }
 
-  ::selection { background: color-mix(in oklab, var(--primary) 40%, transparent); }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 40%, transparent);
+  }
 
-  * { scrollbar-width: thin; scrollbar-color: oklch(1 0 0 / 0.18) transparent; }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(1 0 0 / 0.18) transparent;
+  }
 
   :where(a, button, [role="tab"], [role="switch"], [role="checkbox"], summary):focus-visible {
     outline: 2px solid var(--ring);

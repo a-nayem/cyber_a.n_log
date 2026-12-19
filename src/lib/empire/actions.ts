@@ -6,7 +6,10 @@ export function useTaskActions() {
   return {
     complete: async (t: Row<"tasks">) => {
       const today = ymd(new Date());
-      const res = await d.update("tasks", t.id, { status: "done", completed_at: new Date().toISOString() });
+      const res = await d.update("tasks", t.id, {
+        status: "done",
+        completed_at: new Date().toISOString(),
+      });
       if (!res) return;
       await d.insert("activity_log", {
         kind: "task",
@@ -44,7 +47,8 @@ export function useChecklistActions() {
       const today = ymd(new Date());
       const daily = item.kind === "daily";
       if (!done) {
-        if (!daily) await d.update("checklist_items", item.id, { completed_at: new Date().toISOString() });
+        if (!daily)
+          await d.update("checklist_items", item.id, { completed_at: new Date().toISOString() });
         await d.insert("checklist_completions", { item_id: item.id, completed_on: today });
         await d.insert("activity_log", {
           kind: "checklist",
@@ -55,7 +59,11 @@ export function useChecklistActions() {
         });
       } else if (daily) {
         await d.removeWhere("checklist_completions", { item_id: item.id, completed_on: today });
-        await d.removeWhere("activity_log", { kind: "checklist", ref_id: item.id, occurred_on: today });
+        await d.removeWhere("activity_log", {
+          kind: "checklist",
+          ref_id: item.id,
+          occurred_on: today,
+        });
       } else {
         // History of earlier completions is kept; only the current state is cleared.
         await d.update("checklist_items", item.id, { completed_at: null });

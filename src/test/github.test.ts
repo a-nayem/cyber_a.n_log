@@ -14,7 +14,9 @@ describe("normalizeGithubUsername", () => {
   it("reduces profile and repository links to the username", () => {
     expect(normalizeGithubUsername("github.com/a-nayem")).toBe("a-nayem");
     expect(normalizeGithubUsername("https://github.com/a-nayem/")).toBe("a-nayem");
-    expect(normalizeGithubUsername("https://www.github.com/a-nayem/cyber_a.n_log?tab=readme")).toBe("a-nayem");
+    expect(normalizeGithubUsername("https://www.github.com/a-nayem/cyber_a.n_log?tab=readme")).toBe(
+      "a-nayem",
+    );
   });
 
   it("returns an empty string for empty input", () => {

@@ -18,7 +18,10 @@ describe("search", () => {
     });
   });
   it("navigates directly for URL-like input", () => {
-    expect(resolveSearch("github.com/a-nayem")).toEqual({ kind: "url", href: "https://github.com/a-nayem" });
+    expect(resolveSearch("github.com/a-nayem")).toEqual({
+      kind: "url",
+      href: "https://github.com/a-nayem",
+    });
     expect(resolveSearch("https://arxiv.org")?.kind).toBe("url");
     expect(resolveSearch("langgraph")?.kind).toBe("search");
   });
@@ -76,14 +79,23 @@ describe("weekly metrics", () => {
     const zero = { key: "content", label: "LinkedIn posts", actual: 0, target: 1 };
     expect(needsDiagnostic(zero, new Date(2026, 11, 22), [])).toBe(false);
     expect(needsDiagnostic(zero, new Date(2026, 11, 23), [])).toBe(true);
-    expect(needsDiagnostic(zero, new Date(2026, 11, 23), [{ week_start: "2026-12-21", metric: "content" }])).toBe(false);
+    expect(
+      needsDiagnostic(zero, new Date(2026, 11, 23), [
+        { week_start: "2026-12-21", metric: "content" },
+      ]),
+    ).toBe(false);
     expect(needsDiagnostic({ ...zero, actual: 1 }, new Date(2026, 11, 23), [])).toBe(false);
   });
 });
 
 describe("outreach funnel and sprint", () => {
   it("counts later stages in earlier ones", () => {
-    const f = funnelCounts([{ status: "sent" }, { status: "replied" }, { status: "contract" }, { status: "closed_lost" }]);
+    const f = funnelCounts([
+      { status: "sent" },
+      { status: "replied" },
+      { status: "contract" },
+      { status: "closed_lost" },
+    ]);
     expect(f.map((s) => s.count)).toEqual([4, 2, 1, 1, 1, 1]);
   });
   it("counts days remaining in the sprint", () => {

@@ -10,7 +10,8 @@ export interface Field {
   half?: boolean;
 }
 
-const opts = (list: readonly { key: string; label: string }[]) => list.map((o) => ({ value: o.key, label: o.label }));
+const opts = (list: readonly { key: string; label: string }[]) =>
+  list.map((o) => ({ value: o.key, label: o.label }));
 
 export const PAGES = [
   { key: "home", label: "Home" },
@@ -41,14 +42,23 @@ export const taskFields = (projects: { id: string; name: string }[]): Field[] =>
   { name: "category", label: "Category", type: "select", options: opts(CATEGORIES), half: true },
   { name: "priority", label: "Priority", type: "select", options: opts(PRIORITIES), half: true },
   { name: "due_date", label: "Due date", type: "date", half: true },
-  { name: "recurrence_rule", label: "Repeats", type: "select", options: opts(RECURRENCE), half: true },
+  {
+    name: "recurrence_rule",
+    label: "Repeats",
+    type: "select",
+    options: opts(RECURRENCE),
+    half: true,
+  },
   { name: "minutes", label: "Time spent (minutes)", type: "number", half: true },
   {
     name: "project_id",
     label: "Project",
     type: "select",
     half: true,
-    options: [{ value: "", label: "No project" }, ...projects.map((p) => ({ value: p.id, label: p.name }))],
+    options: [
+      { value: "", label: "No project" },
+      ...projects.map((p) => ({ value: p.id, label: p.name })),
+    ],
   },
   { name: "description", label: "Description", type: "textarea" },
   { name: "notes", label: "Notes / write-up trail", type: "textarea" },
@@ -57,7 +67,13 @@ export const taskFields = (projects: { id: string; name: string }[]): Field[] =>
 export const leadFields: Field[] = [
   { name: "name", label: "Name", type: "text", required: true, half: true },
   { name: "company", label: "Company", type: "text", half: true },
-  { name: "channel", label: "Channel", type: "text", half: true, placeholder: "LinkedIn, Upwork, email" },
+  {
+    name: "channel",
+    label: "Channel",
+    type: "text",
+    half: true,
+    placeholder: "LinkedIn, Upwork, email",
+  },
   { name: "date_sent", label: "Date sent", type: "date", required: true, half: true },
   { name: "status", label: "Status", type: "select", options: opts(LEAD_STAGES) },
   { name: "notes", label: "Notes", type: "textarea" },
@@ -150,21 +166,53 @@ export const projectFields: Field[] = [
   { name: "description", label: "Description", type: "textarea" },
   { name: "start_date", label: "Start date", type: "date", half: true },
   { name: "target_date", label: "Target date", type: "date", half: true },
-  { name: "repo_url", label: "Repository address", type: "url", placeholder: "https://github.com/owner/repo" },
+  {
+    name: "repo_url",
+    label: "Repository address",
+    type: "url",
+    placeholder: "https://github.com/owner/repo",
+  },
   { name: "deploy_url", label: "Deployment address", type: "url" },
   { name: "is_flagship", label: "Flagship project", type: "bool" },
   { name: "notes", label: "Notes", type: "textarea" },
 ];
 
-export const PIN_ICONS = ["link", "code", "shield", "briefcase", "mail", "graduation", "rocket", "database", "cpu", "file", "folder", "calendar", "book", "globe"];
+export const PIN_ICONS = [
+  "link",
+  "code",
+  "shield",
+  "briefcase",
+  "mail",
+  "graduation",
+  "rocket",
+  "database",
+  "cpu",
+  "file",
+  "folder",
+  "calendar",
+  "book",
+  "globe",
+];
 
 export const pinFields: Field[] = [
   { name: "label", label: "Label", type: "text", required: true, half: true },
   { name: "page", label: "Page", type: "select", options: opts(PAGES), half: true },
   { name: "url", label: "Link", type: "url", required: true },
   { name: "group_name", label: "Group", type: "text", half: true },
-  { name: "icon", label: "Icon", type: "select", half: true, options: PIN_ICONS.map((i) => ({ value: i, label: i })) },
-  { name: "shortcut", label: "Shortcut key (Alt + key)", type: "text", half: true, placeholder: "g" },
+  {
+    name: "icon",
+    label: "Icon",
+    type: "select",
+    half: true,
+    options: PIN_ICONS.map((i) => ({ value: i, label: i })),
+  },
+  {
+    name: "shortcut",
+    label: "Shortcut key (Alt + key)",
+    type: "text",
+    half: true,
+    placeholder: "g",
+  },
   { name: "sort_order", label: "Order", type: "number", half: true },
   { name: "visible", label: "Show in the page strip", type: "bool" },
 ];

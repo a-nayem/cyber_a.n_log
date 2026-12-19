@@ -18,7 +18,8 @@ export function Starfield({ scrollRef }: { scrollRef: RefObject<HTMLElement | nu
     if (!host || !canvas) return;
     let cancelled = false;
     let dispose: (() => void) | undefined;
-    const still = !settings.animations || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still =
+      !settings.animations || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     void import("@/lib/starfield")
       .then((m) => {
         if (cancelled) return;

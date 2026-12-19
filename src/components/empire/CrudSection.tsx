@@ -33,20 +33,34 @@ interface Props {
 }
 
 /** A compact table with add, edit and delete for one kind of record. */
-export function CrudSection({ table, noun, fields, columns, filter, defaults, empty, orderBy = "created_at", ascending = false, toolbar, onCreated }: Props) {
+export function CrudSection({
+  table,
+  noun,
+  fields,
+  columns,
+  filter,
+  defaults,
+  empty,
+  orderBy = "created_at",
+  ascending = false,
+  toolbar,
+  onCreated,
+}: Props) {
   const query = useRows(table, orderBy, ascending);
   const d = useDb();
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<AnyRow | null>(null);
   const rows = ((query.data ?? []) as AnyRow[]).filter((r) => (filter ? filter(r) : true));
   const dateDefaults: Values = {};
-  for (const f of fields) if (f.type === "date" && f.required) dateDefaults[f.name] = ymd(new Date());
+  for (const f of fields)
+    if (f.type === "date" && f.required) dateDefaults[f.name] = ymd(new Date());
 
   return (
     <div>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <span className="font-mono">{rows.length}</span> {rows.length === 1 ? "record" : "records"}
+          <span className="font-mono">{rows.length}</span>{" "}
+          {rows.length === 1 ? "record" : "records"}
           {toolbar}
         </div>
         <Button
@@ -97,8 +111,17 @@ export function CrudSection({ table, noun, fields, columns, filter, defaults, em
                   {columns.map((c) => {
                     const v = r[c.key];
                     return (
-                      <td key={c.key} className={`px-3 py-1.5 align-top ${c.mono ? "font-mono text-xs" : ""} ${c.wide ? "max-w-md" : "whitespace-nowrap"}`}>
-                        {c.render ? c.render(r) : v === null || v === undefined || v === "" ? <span className="text-muted-foreground">–</span> : <span className={c.wide ? "line-clamp-2" : ""}>{String(v)}</span>}
+                      <td
+                        key={c.key}
+                        className={`px-3 py-1.5 align-top ${c.mono ? "font-mono text-xs" : ""} ${c.wide ? "max-w-md" : "whitespace-nowrap"}`}
+                      >
+                        {c.render ? (
+                          c.render(r)
+                        ) : v === null || v === undefined || v === "" ? (
+                          <span className="text-muted-foreground">–</span>
+                        ) : (
+                          <span className={c.wide ? "line-clamp-2" : ""}>{String(v)}</span>
+                        )}
                       </td>
                     );
                   })}

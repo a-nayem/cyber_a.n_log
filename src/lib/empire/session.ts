@@ -16,7 +16,11 @@ function toAppSession(session: Session | null): AppSession | null {
   if (!session) return null;
   const meta = (session.user.user_metadata ?? {}) as Record<string, unknown>;
   const name =
-    typeof meta["full_name"] === "string" ? meta["full_name"] : typeof meta["name"] === "string" ? meta["name"] : null;
+    typeof meta["full_name"] === "string"
+      ? meta["full_name"]
+      : typeof meta["name"] === "string"
+        ? meta["name"]
+        : null;
   const image = typeof meta["avatar_url"] === "string" ? meta["avatar_url"] : null;
   return { user: { id: session.user.id, email: session.user.email ?? null, name, image } };
 }

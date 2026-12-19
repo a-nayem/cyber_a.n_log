@@ -1,15 +1,52 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { format } from "date-fns";
 import {
-  BrainCircuit, Bell, ChartNoAxesCombined, Command as CommandIcon, Crown, FolderKanban, GraduationCap, LayoutDashboard, Menu,
-  PanelLeft, Plus, Search, Settings2, SquareCheck, User,
+  BrainCircuit,
+  Bell,
+  ChartNoAxesCombined,
+  Command as CommandIcon,
+  Crown,
+  FolderKanban,
+  GraduationCap,
+  LayoutDashboard,
+  Menu,
+  PanelLeft,
+  Plus,
+  Search,
+  Settings2,
+  SquareCheck,
+  User,
 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@/components/ui/command";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import {
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandShortcut,
+} from "@/components/ui/command";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { Starfield } from "@/components/empire/Starfield";
@@ -85,16 +122,33 @@ function Clock() {
   }, []);
   if (!now) return null;
   return (
-    <time dateTime={now.toISOString()} className="hidden font-mono text-xs whitespace-nowrap text-foreground/70 md:block">
-      {format(now, settings.dateFormat === "iso" ? "yyyy-MM-dd" : "EEE d MMM")} · {format(now, settings.timeFormat === "12h" ? "h:mm a" : "HH:mm")}
+    <time
+      dateTime={now.toISOString()}
+      className="hidden font-mono text-xs whitespace-nowrap text-foreground/70 md:block"
+    >
+      {format(now, settings.dateFormat === "iso" ? "yyyy-MM-dd" : "EEE d MMM")} ·{" "}
+      {format(now, settings.timeFormat === "12h" ? "h:mm a" : "HH:mm")}
     </time>
   );
 }
 
-function NavLinks({ collapsed, onNavigate, bottom = false }: { collapsed: boolean; onNavigate?: () => void; bottom?: boolean }) {
-  const items = NAV.map((item, i) => ({ item, i })).filter(({ item }) => (item.to === "/settings") === bottom);
+function NavLinks({
+  collapsed,
+  onNavigate,
+  bottom = false,
+}: {
+  collapsed: boolean;
+  onNavigate?: () => void;
+  bottom?: boolean;
+}) {
+  const items = NAV.map((item, i) => ({ item, i })).filter(
+    ({ item }) => (item.to === "/settings") === bottom,
+  );
   return (
-    <nav aria-label={bottom ? "Settings" : "Pages"} className={cn("space-y-1 px-3", bottom ? "pb-1" : "flex-1 pt-2")}>
+    <nav
+      aria-label={bottom ? "Settings" : "Pages"}
+      className={cn("space-y-1 px-3", bottom ? "pb-1" : "flex-1 pt-2")}
+    >
       {items.map(({ item, i }) => (
         <Link
           key={item.to}
@@ -106,11 +160,21 @@ function NavLinks({ collapsed, onNavigate, bottom = false }: { collapsed: boolea
             "group relative flex h-11 items-center gap-3 rounded-2xl text-[15px] text-muted-foreground transition-colors duration-150 hover:bg-white/6 hover:text-foreground",
             collapsed ? "justify-center px-0" : "px-4",
           )}
-          activeProps={{ className: "brand-fade text-foreground! font-medium hover:bg-transparent", "aria-current": "page" }}
+          activeProps={{
+            className: "brand-fade text-foreground! font-medium hover:bg-transparent",
+            "aria-current": "page",
+          }}
         >
           <item.icon className="size-5 shrink-0" />
           <span className={cn("truncate", collapsed ? "sr-only" : "")}>{item.label}</span>
-          <span className={cn("ml-auto font-mono text-[10px] opacity-50", collapsed ? "sr-only" : "hidden lg:inline")}>{i + 1}</span>
+          <span
+            className={cn(
+              "ml-auto font-mono text-[10px] opacity-50",
+              collapsed ? "sr-only" : "hidden lg:inline",
+            )}
+          >
+            {i + 1}
+          </span>
         </Link>
       ))}
     </nav>
@@ -147,7 +211,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const runSearch = useCallback(
     (query: string) => {
       const target = resolveSearch(query);
-      if (target) window.open(target.href, settings.searchNewTab ? "_blank" : "_self", "noreferrer");
+      if (target)
+        window.open(target.href, settings.searchNewTab ? "_blank" : "_self", "noreferrer");
     },
     [settings.searchNewTab],
   );
@@ -166,7 +231,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      const typing = !!target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
+      const typing =
+        !!target &&
+        (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setPalette((o) => !o);
@@ -185,7 +252,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           void navigate({ to: item.to });
           return;
         }
-        const pin = (pins.data ?? []).find((p) => p.shortcut !== "" && p.shortcut.toLowerCase() === e.key.toLowerCase());
+        const pin = (pins.data ?? []).find(
+          (p) => p.shortcut !== "" && p.shortcut.toLowerCase() === e.key.toLowerCase(),
+        );
         if (pin) {
           e.preventDefault();
           window.open(pin.url, "_blank", "noreferrer");
@@ -209,95 +278,151 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={actions}>
       <div className="page-backdrop h-screen p-2 text-foreground md:p-5">
-       <div className="app-frame flex h-full gap-2.5 overflow-hidden rounded-[28px] p-2.5 md:gap-3 md:p-3">
-        <aside className={cn("hidden shrink-0 flex-col rounded-3xl bg-sidebar md:flex", collapsed ? "w-[4.75rem]" : "w-60")}>
-          <div className={cn("flex h-20 items-center", collapsed ? "justify-center" : "gap-2.5 px-6")}>
-            <Crown className="size-6 shrink-0 text-primary" aria-hidden />
-            {collapsed ? null : <span className="text-lg font-medium tracking-[0.14em]">EMPIRE</span>}
-          </div>
-          <NavLinks collapsed={collapsed} />
-          <NavLinks collapsed={collapsed} bottom />
-          <button
-            type="button"
-            onClick={() => save({ sidebarCollapsed: !collapsed })}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className={cn("mx-3 mt-1 mb-3 flex h-11 items-center gap-3 rounded-2xl text-sm text-muted-foreground transition-colors hover:bg-white/6 hover:text-foreground", collapsed ? "justify-center" : "px-4")}
+        <div className="app-frame flex h-full gap-2.5 overflow-hidden rounded-[28px] p-2.5 md:gap-3 md:p-3">
+          <aside
+            className={cn(
+              "hidden shrink-0 flex-col rounded-3xl bg-sidebar md:flex",
+              collapsed ? "w-[4.75rem]" : "w-60",
+            )}
           >
-            <PanelLeft className="size-5 shrink-0" />
-            {collapsed ? null : "Collapse"}
-          </button>
-        </aside>
-
-        <div className="flex min-w-0 flex-1 flex-col gap-3">
-          <header className="flex min-h-12 shrink-0 items-center gap-2 px-1 md:gap-3 md:px-2">
-            <Button variant="secondary" size="icon" className="size-10 md:hidden" aria-label="Open navigation" onClick={() => setDrawer(true)}>
-              <Menu className="size-[18px]" />
-            </Button>
-            <p className="hidden shrink-0 font-mono text-xs text-foreground/70 lg:block" aria-label="Current page">
-              ~/empire<span className="opacity-60">/</span>
-              <span className="text-foreground">{here ? here.label.toLowerCase().replace(" ", "-") : ""}</span>
-            </p>
-            {pathname === "/" ? <div className="flex-1" /> : <GlobalSearch className="ml-0 max-w-md min-w-0 flex-1 lg:ml-3" />}
-            {pathname === "/" ? null : <div className="hidden flex-1 sm:block" />}
-            <Clock />
-            <div className="ml-1 flex items-center gap-2">
-              <Button variant="secondary" size="sm" className="h-10 gap-1.5 px-4 text-foreground/80" onClick={() => setPalette(true)} aria-label="Open command palette">
-                <CommandIcon className="size-4" />
-                <span className="hidden sm:inline">Commands</span>
-                <kbd className="hidden rounded-full bg-white/8 px-1.5 font-mono text-[10px] sm:inline">Ctrl K</kbd>
-              </Button>
-              <Button asChild variant="secondary" size="icon" className="size-10">
-                <Link to="/updates" aria-label="Open updates">
-                  <Bell className="size-[18px]" />
-                </Link>
-              </Button>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="secondary" size="icon" className="size-10 overflow-hidden p-0" aria-label="Account menu">
-                    {user?.image ? <img src={user.image} alt="" className="size-full object-cover" /> : <User className="size-[18px]" />}
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56">
-                  <DropdownMenuLabel className="truncate font-normal">
-                    <span className="block truncate font-medium">{user?.name ?? user?.email ?? "Signed in"}</span>
-                    {user?.name && user.email ? <span className="block truncate text-xs text-muted-foreground">{user.email}</span> : null}
-                  </DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    onSelect={async () => {
-                      const { error } = await supabase.auth.signOut();
-                      if (error) {
-                        toast.error("Sign-out did not finish. Try again.");
-                        return;
-                      }
-                      await navigate({ to: "/auth", replace: true });
-                    }}
-                  >
-                    Sign out
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+            <div
+              className={cn(
+                "flex h-20 items-center",
+                collapsed ? "justify-center" : "gap-2.5 px-6",
+              )}
+            >
+              <Crown className="size-6 shrink-0 text-primary" aria-hidden />
+              {collapsed ? null : (
+                <span className="text-lg font-medium tracking-[0.14em]">EMPIRE</span>
+              )}
             </div>
-          </header>
-          <div className="relative min-h-0 flex-1 overflow-hidden rounded-3xl">
-            {pathname === "/" ? <Starfield scrollRef={mainRef} /> : null}
-            <main ref={mainRef} className="relative h-full overflow-y-auto">
-              <div className="mx-auto max-w-[1400px] p-1 md:p-2">
-                {failed ? (
-                  <p className="mb-3 rounded-2xl border border-destructive/40 bg-destructive/10 px-4 py-2 text-sm text-destructive">
-                    Your saved data could not be loaded. Reload the page to try again.
-                  </p>
-                ) : null}
-                {children}
+            <NavLinks collapsed={collapsed} />
+            <NavLinks collapsed={collapsed} bottom />
+            <button
+              type="button"
+              onClick={() => save({ sidebarCollapsed: !collapsed })}
+              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              className={cn(
+                "mx-3 mt-1 mb-3 flex h-11 items-center gap-3 rounded-2xl text-sm text-muted-foreground transition-colors hover:bg-white/6 hover:text-foreground",
+                collapsed ? "justify-center" : "px-4",
+              )}
+            >
+              <PanelLeft className="size-5 shrink-0" />
+              {collapsed ? null : "Collapse"}
+            </button>
+          </aside>
+
+          <div className="flex min-w-0 flex-1 flex-col gap-3">
+            <header className="flex min-h-12 shrink-0 items-center gap-2 px-1 md:gap-3 md:px-2">
+              <Button
+                variant="secondary"
+                size="icon"
+                className="size-10 md:hidden"
+                aria-label="Open navigation"
+                onClick={() => setDrawer(true)}
+              >
+                <Menu className="size-[18px]" />
+              </Button>
+              <p
+                className="hidden shrink-0 font-mono text-xs text-foreground/70 lg:block"
+                aria-label="Current page"
+              >
+                ~/empire<span className="opacity-60">/</span>
+                <span className="text-foreground">
+                  {here ? here.label.toLowerCase().replace(" ", "-") : ""}
+                </span>
+              </p>
+              {pathname === "/" ? (
+                <div className="flex-1" />
+              ) : (
+                <GlobalSearch className="ml-0 max-w-md min-w-0 flex-1 lg:ml-3" />
+              )}
+              {pathname === "/" ? null : <div className="hidden flex-1 sm:block" />}
+              <Clock />
+              <div className="ml-1 flex items-center gap-2">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  className="h-10 gap-1.5 px-4 text-foreground/80"
+                  onClick={() => setPalette(true)}
+                  aria-label="Open command palette"
+                >
+                  <CommandIcon className="size-4" />
+                  <span className="hidden sm:inline">Commands</span>
+                  <kbd className="hidden rounded-full bg-white/8 px-1.5 font-mono text-[10px] sm:inline">
+                    Ctrl K
+                  </kbd>
+                </Button>
+                <Button asChild variant="secondary" size="icon" className="size-10">
+                  <Link to="/updates" aria-label="Open updates">
+                    <Bell className="size-[18px]" />
+                  </Link>
+                </Button>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="secondary"
+                      size="icon"
+                      className="size-10 overflow-hidden p-0"
+                      aria-label="Account menu"
+                    >
+                      {user?.image ? (
+                        <img src={user.image} alt="" className="size-full object-cover" />
+                      ) : (
+                        <User className="size-[18px]" />
+                      )}
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-56">
+                    <DropdownMenuLabel className="truncate font-normal">
+                      <span className="block truncate font-medium">
+                        {user?.name ?? user?.email ?? "Signed in"}
+                      </span>
+                      {user?.name && user.email ? (
+                        <span className="block truncate text-xs text-muted-foreground">
+                          {user.email}
+                        </span>
+                      ) : null}
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                      onSelect={async () => {
+                        const { error } = await supabase.auth.signOut();
+                        if (error) {
+                          toast.error("Sign-out did not finish. Try again.");
+                          return;
+                        }
+                        await navigate({ to: "/auth", replace: true });
+                      }}
+                    >
+                      Sign out
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
-            </main>
+            </header>
+            <div className="relative min-h-0 flex-1 overflow-hidden rounded-3xl">
+              {pathname === "/" ? <Starfield scrollRef={mainRef} /> : null}
+              <main ref={mainRef} className="relative h-full overflow-y-auto">
+                <div className="mx-auto max-w-[1400px] p-1 md:p-2">
+                  {failed ? (
+                    <p className="mb-3 rounded-2xl border border-destructive/40 bg-destructive/10 px-4 py-2 text-sm text-destructive">
+                      Your saved data could not be loaded. Reload the page to try again.
+                    </p>
+                  ) : null}
+                  {children}
+                </div>
+              </main>
+            </div>
           </div>
         </div>
-       </div>
       </div>
 
       <Sheet open={drawer} onOpenChange={setDrawer}>
-        <SheetContent side="left" className="flex w-72 flex-col gap-0 rounded-r-3xl border-0 bg-sidebar p-0">
+        <SheetContent
+          side="left"
+          className="flex w-72 flex-col gap-0 rounded-r-3xl border-0 bg-sidebar p-0"
+        >
           <SheetTitle className="sr-only">Navigation</SheetTitle>
           <SheetDescription className="sr-only">Go to a page</SheetDescription>
           <div className="flex h-20 items-center gap-2.5 px-6">
@@ -311,7 +436,11 @@ export function AppShell({ children }: { children: ReactNode }) {
       </Sheet>
 
       <CommandDialog open={palette} onOpenChange={setPalette}>
-        <CommandInput placeholder="Type a command, page or pin…" value={paletteQuery} onValueChange={setPaletteQuery} />
+        <CommandInput
+          placeholder="Type a command, page or pin…"
+          value={paletteQuery}
+          onValueChange={setPaletteQuery}
+        />
         <CommandList>
           <CommandEmpty>No matching command.</CommandEmpty>
           <CommandGroup heading="Actions">
@@ -325,11 +454,17 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Plus /> Log an AI experiment
             </CommandItem>
             {paletteQuery.trim() !== "" ? (
-              <CommandItem value={`search google ${paletteQuery}`} onSelect={() => pick(() => runSearch(paletteQuery))}>
+              <CommandItem
+                value={`search google ${paletteQuery}`}
+                onSelect={() => pick(() => runSearch(paletteQuery))}
+              >
                 <Search /> Search Google for “{paletteQuery.trim()}”
               </CommandItem>
             ) : (
-              <CommandItem value="search google" onSelect={() => pick(() => document.getElementById("global-search")?.focus())}>
+              <CommandItem
+                value="search google"
+                onSelect={() => pick(() => document.getElementById("global-search")?.focus())}
+              >
                 <Search /> Search Google
                 <CommandShortcut>/</CommandShortcut>
               </CommandItem>
@@ -337,7 +472,11 @@ export function AppShell({ children }: { children: ReactNode }) {
           </CommandGroup>
           <CommandGroup heading="Go to">
             {NAV.map((item, i) => (
-              <CommandItem key={item.to} value={`go to ${item.label}`} onSelect={() => pick(() => void navigate({ to: item.to }))}>
+              <CommandItem
+                key={item.to}
+                value={`go to ${item.label}`}
+                onSelect={() => pick(() => void navigate({ to: item.to }))}
+              >
                 <item.icon /> {item.label}
                 <CommandShortcut>Alt+{i + 1}</CommandShortcut>
               </CommandItem>
@@ -346,7 +485,11 @@ export function AppShell({ children }: { children: ReactNode }) {
           {(pins.data ?? []).length > 0 ? (
             <CommandGroup heading="Pins">
               {(pins.data ?? []).map((p) => (
-                <CommandItem key={p.id} value={`pin ${p.label} ${p.page} ${p.id}`} onSelect={() => pick(() => window.open(p.url, "_blank", "noreferrer"))}>
+                <CommandItem
+                  key={p.id}
+                  value={`pin ${p.label} ${p.page} ${p.id}`}
+                  onSelect={() => pick(() => window.open(p.url, "_blank", "noreferrer"))}
+                >
                   <span className="truncate">{p.label}</span>
                   <span className="ml-auto font-mono text-[11px] text-muted-foreground">
                     {p.page}
@@ -364,7 +507,13 @@ export function AppShell({ children }: { children: ReactNode }) {
         onOpenChange={(o) => !o && setTask(null)}
         title={taskId ? "Edit task" : "New task"}
         fields={taskFields(projects.data ?? [])}
-        initial={{ category: "security_lab", priority: "medium", recurrence_rule: "none", due_date: ymd(new Date()), ...task }}
+        initial={{
+          category: "security_lab",
+          priority: "medium",
+          recurrence_rule: "none",
+          due_date: ymd(new Date()),
+          ...task,
+        }}
         onSubmit={async (v) => {
           if (taskId) await d.update("tasks", taskId, v);
           else await d.insert("tasks", v);
@@ -381,7 +530,13 @@ export function AppShell({ children }: { children: ReactNode }) {
           const res = await d.insert("outreach_leads", v);
           const row = res?.[0];
           if (row) {
-            await d.insert("activity_log", { kind: "lead", title: `Outreach to ${String(v["name"])}`, category: "outreach", ref_id: row["id"], occurred_on: v["date_sent"] });
+            await d.insert("activity_log", {
+              kind: "lead",
+              title: `Outreach to ${String(v["name"])}`,
+              category: "outreach",
+              ref_id: row["id"],
+              occurred_on: v["date_sent"],
+            });
           }
         }}
       />
@@ -395,7 +550,13 @@ export function AppShell({ children }: { children: ReactNode }) {
           const res = await d.insert("experiments", v);
           const row = res?.[0];
           if (row) {
-            await d.insert("activity_log", { kind: "experiment", title: `Experiment: ${String(v["title"])}`, category: "ai_build", ref_id: row["id"], occurred_on: v["run_on"] });
+            await d.insert("activity_log", {
+              kind: "experiment",
+              title: `Experiment: ${String(v["title"])}`,
+              category: "ai_build",
+              ref_id: row["id"],
+              occurred_on: v["run_on"],
+            });
           }
         }}
       />

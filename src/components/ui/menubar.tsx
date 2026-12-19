@@ -30,10 +30,7 @@ const Menubar = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <MenubarPrimitive.Root
     ref={ref}
-    className={cn(
-      "flex h-9 items-center space-x-1 rounded-2xl border bg-card p-1",
-      className,
-    )}
+    className={cn("flex h-9 items-center space-x-1 rounded-2xl border bg-card p-1", className)}
     {...props}
   />
 ));

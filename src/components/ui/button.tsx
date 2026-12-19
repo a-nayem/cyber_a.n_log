@@ -11,7 +11,8 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "brand-fill hover:brightness-110",
-        destructive: "border-destructive/45 bg-destructive/10 text-destructive hover:bg-destructive/20",
+        destructive:
+          "border-destructive/45 bg-destructive/10 text-destructive hover:bg-destructive/20",
         outline: "pill-outline text-foreground hover:bg-white/8",
         secondary: "pill-dark text-secondary-foreground hover:bg-hover",
         ghost: "border-transparent text-muted-foreground hover:bg-white/8 hover:text-foreground",
@@ -39,7 +40,10 @@ export interface ButtonProps
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, loading = false, children, disabled, ...props }, ref) => {
+  (
+    { className, variant, size, asChild = false, loading = false, children, disabled, ...props },
+    ref,
+  ) => {
     const Comp = asChild ? Slot : "button";
     if (asChild) {
       return (
@@ -49,7 +53,13 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       );
     }
     return (
-      <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} disabled={disabled || loading} aria-busy={loading || undefined} {...props}>
+      <Comp
+        className={cn(buttonVariants({ variant, size, className }))}
+        ref={ref}
+        disabled={disabled || loading}
+        aria-busy={loading || undefined}
+        {...props}
+      >
         {loading ? <Loader2 className="animate-spin" aria-hidden /> : null}
         {children}
       </Comp>

@@ -246,14 +246,24 @@ export function createStarfield({ canvas, host, scrollEl, still }: StarfieldOpti
   };
 
   // --- pointer ("void") ---
-  const pointer = { ndc: new THREE.Vector2(), world: new THREE.Vector3(), activity: 0, active: false, lastMove: 0 };
+  const pointer = {
+    ndc: new THREE.Vector2(),
+    world: new THREE.Vector3(),
+    activity: 0,
+    active: false,
+    lastMove: 0,
+  };
   const mouseSmooth = { x: 0, y: 0 };
   const onMove = (e: MouseEvent) => {
     const r = host.getBoundingClientRect();
-    const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    const inside =
+      e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
     pointer.active = inside;
     if (!inside) return;
-    pointer.ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1));
+    pointer.ndc.set(
+      ((e.clientX - r.left) / r.width) * 2 - 1,
+      -(((e.clientY - r.top) / r.height) * 2 - 1),
+    );
     pointer.lastMove = performance.now();
   };
   const onLeave = () => {
@@ -270,7 +280,8 @@ export function createStarfield({ canvas, host, scrollEl, still }: StarfieldOpti
       ray.set(pointer.ndc.x, pointer.ndc.y, 0.5).unproject(camera);
       ray.sub(camera.position).normalize();
       const t = -camera.position.z / ray.z;
-      if (Math.abs(ray.z) > 1e-4 && t > 0 && Number.isFinite(t)) target.copy(camera.position).addScaledVector(ray, t);
+      if (Math.abs(ray.z) > 1e-4 && t > 0 && Number.isFinite(t))
+        target.copy(camera.position).addScaledVector(ray, t);
       else target.set(0, 0, 0);
     } else target.set(0, 0, 0);
     pointer.world.lerp(target, 0.12);
@@ -323,7 +334,11 @@ export function createStarfield({ canvas, host, scrollEl, still }: StarfieldOpti
     u["uDrift"]!.value += dt * (CONFIG.drift + scroll * CONFIG.scrollDrift);
     u["uCursor"]!.value.copy(pointer.world);
     u["uActivity"]!.value = pointer.activity;
-    camera.position.set(m.x * CONFIG.parallax, m.y * CONFIG.parallax, 5 - scroll * CONFIG.scrollPush);
+    camera.position.set(
+      m.x * CONFIG.parallax,
+      m.y * CONFIG.parallax,
+      5 - scroll * CONFIG.scrollPush,
+    );
     camera.lookAt(m.x * CONFIG.parallax, m.y * CONFIG.parallax, -10);
     const fade = settled ? 1 : clamp((now - appearStart - 300) / 1400, 0, 1);
     u["uOpacity"]!.value = fade * CONFIG.opacity;

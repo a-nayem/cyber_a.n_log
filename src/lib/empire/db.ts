@@ -19,7 +19,11 @@ export function useRows<T extends TableName>(table: T, orderBy = "created_at", a
     queryKey: [table],
     enabled: !!session,
     queryFn: async (): Promise<Row<T>[]> => {
-      const { data, error } = await db.from(table).select("*").order(orderBy, { ascending }).limit(1000);
+      const { data, error } = await db
+        .from(table)
+        .select("*")
+        .order(orderBy, { ascending })
+        .limit(1000);
       if (error) throw error;
       return (data ?? []) as Row<T>[];
     },
@@ -28,7 +32,10 @@ export function useRows<T extends TableName>(table: T, orderBy = "created_at", a
 
 export function useDb() {
   const qc = useQueryClient();
-  const finish = async <R,>(table: TableName, res: { data: R | null; error: { message: string } | null }) => {
+  const finish = async <R>(
+    table: TableName,
+    res: { data: R | null; error: { message: string } | null },
+  ) => {
     if (res.error) {
       console.error(`[${table}]`, res.error.message);
       toast.error("That change was not saved. Check your connection and try again.");
@@ -41,8 +48,11 @@ export function useDb() {
     insert: async (table: TableName, values: Values | Values[]) =>
       finish(table, await db.from(table).insert(values).select()) as Promise<Values[] | null>,
     update: async (table: TableName, id: string, patch: Values) =>
-      finish(table, await db.from(table).update(patch).eq("id", id).select()) as Promise<Values[] | null>,
-    remove: async (table: TableName, id: string) => finish(table, await db.from(table).delete().eq("id", id).select()),
+      finish(table, await db.from(table).update(patch).eq("id", id).select()) as Promise<
+        Values[] | null
+      >,
+    remove: async (table: TableName, id: string) =>
+      finish(table, await db.from(table).delete().eq("id", id).select()),
     removeWhere: async (table: TableName, match: Record<string, string>) =>
       finish(table, await db.from(table).delete().match(match).select()),
   };

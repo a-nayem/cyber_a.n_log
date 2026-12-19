@@ -9,10 +9,8 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default: "border-primary/40 bg-primary/12 text-primary",
-        secondary:
-          "border-border bg-secondary text-secondary-foreground",
-        destructive:
-          "border-destructive/40 bg-destructive/12 text-destructive",
+        secondary: "border-border bg-secondary text-secondary-foreground",
+        destructive: "border-destructive/40 bg-destructive/12 text-destructive",
         outline: "text-muted-foreground",
       },
     },

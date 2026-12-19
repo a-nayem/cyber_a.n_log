@@ -30,7 +30,12 @@ export const weekStartOf = (d: Date): Date => startOfWeek(d, { weekStartsOn: 1 }
 export function nextDueDate(due: string | null, rule: string, today: string): string | null {
   if (rule === "none" || rule === "") return null;
   const base = due && due > today ? parseISO(due) : parseISO(today);
-  if (rule === "weekly") return ymd(addDays(due ? parseISO(due) : base, 7) > parseISO(today) ? addDays(due ? parseISO(due) : base, 7) : addDays(parseISO(today), 7));
+  if (rule === "weekly")
+    return ymd(
+      addDays(due ? parseISO(due) : base, 7) > parseISO(today)
+        ? addDays(due ? parseISO(due) : base, 7)
+        : addDays(parseISO(today), 7),
+    );
   let next = addDays(base, 1);
   if (rule === "weekdays") {
     while (next.getDay() === 0 || next.getDay() === 6) next = addDays(next, 1);
@@ -83,17 +88,28 @@ export function weeklyMetrics(input: WeekInputs, weekStart: string): WeeklyMetri
   const end = ymd(addDays(parseISO(weekStart), 6));
   const inWeek = (d: string) => d >= weekStart && d <= end;
   const tasksIn = (cat: string) =>
-    input.log.filter((l) => l.kind === "task" && l.category === cat && inWeek(l.occurred_on)).length;
+    input.log.filter((l) => l.kind === "task" && l.category === cat && inWeek(l.occurred_on))
+      .length;
   const t = (k: string, fallback: number) => input.targets[k] ?? fallback;
   return [
-    { key: "security_lab", label: "Rooms completed", actual: tasksIn("security_lab"), target: t("security_lab", 21) },
+    {
+      key: "security_lab",
+      label: "Rooms completed",
+      actual: tasksIn("security_lab"),
+      target: t("security_lab", 21),
+    },
     {
       key: "outreach",
       label: "Outreach sent",
       actual: input.leads.filter((l) => inWeek(l.date_sent)).length,
       target: t("outreach", 35),
     },
-    { key: "content", label: "LinkedIn posts", actual: tasksIn("content"), target: t("content", 1) },
+    {
+      key: "content",
+      label: "LinkedIn posts",
+      actual: tasksIn("content"),
+      target: t("content", 1),
+    },
     {
       key: "commits",
       label: "Commit days",
@@ -104,7 +120,12 @@ export function weeklyMetrics(input: WeekInputs, weekStart: string): WeeklyMetri
       ).size,
       target: t("commits", 7),
     },
-    { key: "academics", label: "Academic blocks", actual: tasksIn("academics"), target: t("academics", 7) },
+    {
+      key: "academics",
+      label: "Academic blocks",
+      actual: tasksIn("academics"),
+      target: t("academics", 7),
+    },
   ];
 }
 
@@ -112,7 +133,9 @@ export function weeklyMetrics(input: WeekInputs, weekStart: string): WeeklyMetri
 export function furthestBehind(metrics: WeeklyMetric[]): WeeklyMetric | null {
   const active = metrics.filter((m) => m.target > 0 && m.actual < m.target);
   if (active.length === 0) return null;
-  return active.reduce((worst, m) => (m.actual / m.target < worst.actual / worst.target ? m : worst));
+  return active.reduce((worst, m) =>
+    m.actual / m.target < worst.actual / worst.target ? m : worst,
+  );
 }
 
 /** Mid-week (Wednesday onward) an active metric still at zero needs a written cause. */
@@ -130,21 +153,28 @@ export function needsDiagnostic(
 }
 
 /** Cumulative funnel: a lead at a later stage also counts for every earlier stage. */
-export function funnelCounts(leads: { status: string }[]): { key: string; label: string; count: number }[] {
+export function funnelCounts(
+  leads: { status: string }[],
+): { key: string; label: string; count: number }[] {
   const order = ["sent", "replied", "call_booked", "proposal", "contract"];
   return LEAD_STAGES.map((s) => {
     if (s.key === "closed_lost") {
       return { ...s, count: leads.filter((l) => l.status === "closed_lost").length };
     }
     const idx = order.indexOf(s.key);
-    const count = leads.filter((l) => (s.key === "sent" ? true : order.indexOf(l.status) >= idx)).length;
+    const count = leads.filter((l) =>
+      s.key === "sent" ? true : order.indexOf(l.status) >= idx,
+    ).length;
     return { ...s, count };
   });
 }
 
 export function sprintInfo(start: string, end: string, today: string) {
   const total = Math.max(1, differenceInCalendarDays(parseISO(end), parseISO(start)));
-  const elapsed = Math.min(total, Math.max(0, differenceInCalendarDays(parseISO(today), parseISO(start))));
+  const elapsed = Math.min(
+    total,
+    Math.max(0, differenceInCalendarDays(parseISO(today), parseISO(start))),
+  );
   const remaining = Math.max(0, differenceInCalendarDays(parseISO(end), parseISO(today)));
   return {
     total,

@@ -77,7 +77,12 @@ export interface GhEvent {
   type: string;
   created_at: string;
   repo: { name: string };
-  payload: { commits?: { message: string }[]; action?: string; ref_type?: string; ref?: string | null };
+  payload: {
+    commits?: { message: string }[];
+    action?: string;
+    ref_type?: string;
+    ref?: string | null;
+  };
 }
 export interface GhCommit {
   sha: string;

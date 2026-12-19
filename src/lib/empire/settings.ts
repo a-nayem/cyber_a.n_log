@@ -15,7 +15,10 @@ function merge(raw: unknown): Settings {
     baselines: { ...DEFAULT_SETTINGS.baselines, ...(r.baselines ?? {}) },
   };
   // A pasted profile link was saved as the username before; read it back as the bare username.
-  return { ...merged, githubUsername: normalizeGithubUsername(String(merged.githubUsername ?? "")) };
+  return {
+    ...merged,
+    githubUsername: normalizeGithubUsername(String(merged.githubUsername ?? "")),
+  };
 }
 
 export function useSettings() {
@@ -30,7 +33,8 @@ export function useSettings() {
       if (error) throw error;
       if (data) return merge(data["settings"]);
       const created = await seedAccount();
-      if (created) await qc.invalidateQueries({ predicate: (q) => q.queryKey[0] !== "user_settings" });
+      if (created)
+        await qc.invalidateQueries({ predicate: (q) => q.queryKey[0] !== "user_settings" });
       return DEFAULT_SETTINGS;
     },
   });
@@ -42,7 +46,10 @@ export function useSettings() {
     if (!userId) return;
     const { error } = await db
       .from("user_settings")
-      .upsert({ user_id: userId, settings: next, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+      .upsert(
+        { user_id: userId, settings: next, updated_at: new Date().toISOString() },
+        { onConflict: "user_id" },
+      );
     if (error) {
       console.error("[user_settings]", error.message);
       toast.error("Settings were not saved. Try again.");
