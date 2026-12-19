@@ -1,0 +1,137 @@
+import type { ReactNode } from "react";
+import { format } from "date-fns";
+import {
+  BookOpen, Briefcase, Calendar, Code2, Cpu, Database, FileText, Folder, Globe, GraduationCap, Link2, Mail, Rocket, Shield, Unplug,
+  type LucideIcon,
+} from "lucide-react";
+
+import { cn } from "@/lib/utils";
+import { useRows } from "@/lib/empire/db";
+
+export const PIN_ICON_MAP: Record<string, LucideIcon> = {
+  link: Link2, code: Code2, shield: Shield, briefcase: Briefcase, mail: Mail, graduation: GraduationCap, rocket: Rocket,
+  database: Database, cpu: Cpu, file: FileText, folder: Folder, calendar: Calendar, book: BookOpen, globe: Globe,
+};
+
+export function PinStrip({ page }: { page: string }) {
+  const { data } = useRows("pins", "sort_order");
+  const pins = (data ?? []).filter((p) => p.page === page && p.visible).slice(0, 6);
+  if (pins.length === 0) return null;
+  return (
+    <nav aria-label="Pinned links" className="flex flex-wrap gap-1.5">
+      {pins.map((p) => {
+        const Icon = PIN_ICON_MAP[p.icon] ?? Link2;
+        return (
+          <a
+            key={p.id}
+            href={p.url}
+            target="_blank"
+            rel="noreferrer"
+            className="pill-outline inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-xs text-foreground/85 transition-colors duration-150 hover:bg-white/8 hover:text-foreground"
+          >
+            <Icon className="size-3.5 shrink-0" />
+            {p.label}
+          </a>
+        );
+      })}
+    </nav>
+  );
+}
+
+export function PageHeader({ title, purpose, page, actions }: { title: string; purpose: string; page: string; actions?: ReactNode }) {
+  return (
+    <header className="mb-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="min-w-0">
+          <h1 className="text-[28px] leading-8 font-normal tracking-tight">{title}</h1>
+          <p className="mt-0.5 text-xs text-muted-foreground">{purpose}</p>
+        </div>
+        {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
+      </div>
+      <PinStrip page={page} />
+    </header>
+  );
+}
+
+export function Panel({ title, icon: Icon, aside, children, className }: { title?: string; icon?: LucideIcon; aside?: ReactNode; children: ReactNode; className?: string }) {
+  return (
+    <section className={cn("rounded-3xl border bg-card glow-soft", className)}>
+      {title ? (
+        <div className="flex items-center justify-between gap-2 px-5 pt-4 pb-2">
+          <h2 className="flex min-w-0 items-center gap-2 text-base font-normal">
+            {Icon ? <Icon className="size-[18px] shrink-0 text-primary" aria-hidden /> : null}
+            <span className="truncate">{title}</span>
+          </h2>
+          {aside}
+        </div>
+      ) : null}
+      <div className="px-5 pt-1 pb-5">{children}</div>
+    </section>
+  );
+}
+
+export function Empty({ children }: { children: ReactNode }) {
+  return <p className="py-4 text-center text-sm text-muted-foreground">{children}</p>;
+}
+
+export function Tag({ children, tone = "muted" }: { children: ReactNode; tone?: "muted" | "primary" | "violet" | "warning" | "success" | "danger" }) {
+  const tones = {
+    muted: "border-input/70 text-muted-foreground",
+    primary: "border-primary/35 bg-primary/10 text-primary",
+    violet: "border-violet/35 bg-violet/10 text-violet",
+    warning: "border-warning/35 bg-warning/10 text-warning",
+    success: "border-success/35 bg-success/10 text-success",
+    danger: "border-destructive/40 bg-destructive/10 text-destructive",
+  };
+  return <span className={cn("inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] leading-4 font-medium whitespace-nowrap", tones[tone])}>{children}</span>;
+}
+
+/** Marks information that comes from GitHub rather than being typed in by hand. */
+export function SourceTag({ source }: { source: "GitHub" | "manual" }) {
+  return <Tag><span className="font-mono text-[10px] tracking-wide uppercase">{source === "GitHub" ? "GitHub" : "Manual"}</span></Tag>;
+}
+
+export function Bar({ value, max, tone = "primary" }: { value: number; max: number; tone?: "primary" | "violet" | "success" | "muted" }) {
+  const pct = max <= 0 ? 0 : Math.min(100, Math.round((value / max) * 100));
+  const bg = tone === "violet" ? "bg-violet" : tone === "success" ? "bg-success" : tone === "muted" ? "bg-muted-foreground" : "bg-primary";
+  return (
+    <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+      <div className={cn("h-full rounded-full", bg)} style={{ width: `${pct}%` }} />
+    </div>
+  );
+}
+
+export function Disconnected({ name, hint }: { name: string; hint: string }) {
+  return (
+    <div className="rounded-2xl border border-dashed bg-field px-4 py-3 text-sm">
+      <p className="flex items-center gap-2 font-medium">
+        <Unplug className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+        {name} is not connected
+      </p>
+      <p className="mt-1 text-xs text-muted-foreground">{hint}</p>
+    </div>
+  );
+}
+
+export const stamp = (iso: string) => format(new Date(iso), "d MMM, HH:mm");
+export const day = (d: string) => format(new Date(`${d}T00:00:00`), "d MMM yyyy");
+
+/** Compact flat statistic: marker, label, prominent tabular value, optional real supporting context. */
+export function StatCard({ icon: Icon, label, value, of, note, flag, className }: { icon: LucideIcon; label: string; value: number; of?: number; note?: string; flag?: string; className?: string }) {
+  return (
+    <div className={cn("flex items-center justify-between gap-3 rounded-3xl border bg-card glow px-5 py-4", flag && "border-warning/50", className)}>
+      <div className="min-w-0">
+        <p className="flex items-center gap-2 text-[13px] text-foreground/85">
+          <Icon className="size-[18px] shrink-0 text-primary" aria-hidden />
+          <span className="truncate">{label}</span>
+        </p>
+        {note ? <p className="mt-0.5 text-[11px] text-muted-foreground">{note}</p> : null}
+        {flag ? <p className="mt-0.5 text-[11px] font-medium text-warning">{flag}</p> : null}
+      </div>
+      <p className="shrink-0 text-3xl font-light tabular-nums">
+        {value}
+        {of !== undefined ? <span className="text-sm text-muted-foreground"> / {of}</span> : null}
+      </p>
+    </div>
+  );
+}
