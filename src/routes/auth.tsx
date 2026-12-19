@@ -38,7 +38,10 @@ function AuthPage() {
     setBusy(true);
     setError(null);
     try {
-      const { error: signInError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
       if (signInError) setError(signInError.message);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign-in failed. Try again.");
@@ -56,7 +59,10 @@ function AuthPage() {
           This workspace is private. New accounts cannot be created here.
         </p>
         {error ? (
-          <div role="alert" className="mt-4 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm">
+          <div
+            role="alert"
+            className="mt-4 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm"
+          >
             <p className="text-destructive">Sign-in did not complete.</p>
             <p className="mt-1 text-xs text-muted-foreground">{error}</p>
           </div>

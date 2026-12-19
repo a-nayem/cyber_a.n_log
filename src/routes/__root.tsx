@@ -84,9 +84,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "EMPIRE" },
-      { name: "description", content: "EMPIRE — a personal web workspace for daily work, progress, projects and AI engineering." },
+      {
+        name: "description",
+        content:
+          "EMPIRE — a personal web workspace for daily work, progress, projects and AI engineering.",
+      },
       { property: "og:title", content: "EMPIRE" },
-      { property: "og:description", content: "EMPIRE — a personal web workspace for daily work, progress, projects and AI engineering." },
+      {
+        property: "og:description",
+        content:
+          "EMPIRE — a personal web workspace for daily work, progress, projects and AI engineering.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
