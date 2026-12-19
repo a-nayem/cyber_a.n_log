@@ -2,6 +2,16 @@
 // so only public information is available and GitHub limits how often it can be refreshed.
 import { useQuery } from "@tanstack/react-query";
 
+/** Accepts "a-nayem", "@a-nayem" or a profile link and returns just the username. */
+export function normalizeGithubUsername(input: string): string {
+  const stripped = input
+    .trim()
+    .replace(/^https?:\/\//i, "")
+    .replace(/^(www\.)?github\.com\//i, "")
+    .replace(/^@/, "");
+  return stripped.split(/[/?#]/)[0] ?? "";
+}
+
 export class GithubError extends Error {
   constructor(
     message: string,

@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch";
 import { db } from "@/lib/empire/db";
 import { PAGES, pinFields } from "@/lib/empire/fields";
-import { useGithub, type GhUser } from "@/lib/empire/github";
+import { normalizeGithubUsername, useGithub, type GhUser } from "@/lib/empire/github";
 import { pageHead } from "@/lib/empire/head";
 import { useSettings } from "@/lib/empire/settings";
 import type { Settings } from "@/lib/empire/seed";
@@ -217,7 +217,7 @@ function SettingsPage() {
               >
                 <div className="flex items-center gap-2">
                   <Tag tone={s.githubUsername && profile.isSuccess ? "success" : profile.isError ? "danger" : "muted"}>{!s.githubUsername ? "not connected" : profile.isSuccess ? "public data" : profile.isError ? "error" : "checking"}</Tag>
-                  <Saved label="GitHub username" className="font-mono" value={s.githubUsername} onSave={(v) => save({ githubUsername: v.trim().replace(/^@/, "") })} />
+                  <Saved label="GitHub username" className="font-mono" value={s.githubUsername} onSave={(v) => save({ githubUsername: normalizeGithubUsername(v) })} />
                   {s.githubUsername ? <Button size="sm" variant="outline" onClick={() => save({ githubUsername: "" })}>Disconnect</Button> : null}
                 </div>
               </Field>

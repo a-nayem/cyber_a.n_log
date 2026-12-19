@@ -2,17 +2,20 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 import { db } from "./db";
+import { normalizeGithubUsername } from "./github";
 import { DEFAULT_SETTINGS, seedAccount, type Settings } from "./seed";
 import { useSession } from "./session";
 
 function merge(raw: unknown): Settings {
   const r = (raw && typeof raw === "object" ? raw : {}) as Partial<Settings>;
-  return {
+  const merged = {
     ...DEFAULT_SETTINGS,
     ...r,
     targets: { ...DEFAULT_SETTINGS.targets, ...(r.targets ?? {}) },
     baselines: { ...DEFAULT_SETTINGS.baselines, ...(r.baselines ?? {}) },
   };
+  // A pasted profile link was saved as the username before; read it back as the bare username.
+  return { ...merged, githubUsername: normalizeGithubUsername(String(merged.githubUsername ?? "")) };
 }
 
 export function useSettings() {
