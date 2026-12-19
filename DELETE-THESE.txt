@@ -1,0 +1,7 @@
+Delete these files from the repo:
+src/integrations/auth/auth-client.ts
+src/integrations/auth/auth.server.ts
+src/integrations/auth/setup.ts
+src/integrations/lovable-client.ts
+src/integrations/lovable.server.ts
+src/routes/api/auth.$.ts
