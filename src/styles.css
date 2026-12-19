@@ -1,0 +1,242 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-sidebar: var(--sidebar);
+  --color-field: var(--field);
+  --color-brand-a: var(--brand-a);
+  --color-brand-b: var(--brand-b);
+  --color-tile: var(--tile);
+  --color-hover: var(--hover);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-violet: var(--violet);
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+
+
+/*
+ * EMPIRE - Graphite Engineering Workspace.
+ * Layered, mostly solid surfaces: workspace (deepest) < sidebar < panels < popovers, with an inset
+ * "field" surface for inputs. Thin slate borders do the separating, blue is reserved for primary
+ * actions, active navigation, selected tabs and focus, violet is for AI context only, and
+ * green/amber/red mean status and nothing else. Cards (bg-card) are transparent frosted glass
+ * over the workspace; floating layers (bg-popover) are a denser glass. The app is dark-only.
+ */
+
+
+/*
+ * EMPIRE - Helios look.
+ * Near-black cards with soft mauve glows sit on a frosted grey-mauve frame. Controls are pills:
+ * outlined when idle, mauve gradient when active. The sidebar is a separate black panel whose
+ * active item fades from mauve into the panel. Dark-only.
+ * Cards (bg-card) are translucent so the Home starfield shows through; floating layers
+ * (bg-popover) are denser. Status colours (green/amber/red) mean status and nothing else.
+ */
+
+:root {
+  --radius: 1rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.139 0.008 315);
+  --foreground: oklch(0.956 0.006 334);
+  --card: oklch(0.154 0.007 315 / 0.84);
+  --card-foreground: oklch(0.956 0.006 334);
+  --popover: oklch(0.15 0.008 315 / 0.94);
+  --popover-foreground: oklch(0.956 0.006 334);
+  --primary: oklch(0.777 0.079 328);                 /* mauve */
+  --primary-foreground: oklch(0.183 0.022 323);
+  --secondary: oklch(0.208 0.013 315);
+  --secondary-foreground: oklch(0.956 0.006 334);
+  --muted: oklch(0.18 0.01 312);
+  --muted-foreground: oklch(0.684 0.016 332);
+  --accent: oklch(0.236 0.016 318);
+  --accent-foreground: oklch(0.97 0.006 334);
+  --destructive: oklch(0.715 0.144 16);
+  --destructive-foreground: oklch(0.17 0.02 16);
+  --success: oklch(0.788 0.152 155);
+  --warning: oklch(0.805 0.121 79);
+  --violet: oklch(0.708 0.147 295);                  /* AI context only */
+  --border: oklch(1 0 0 / 0.09);
+  --input: oklch(0.88 0.012 330 / 0.55);             /* outline pill border */
+  --ring: oklch(0.777 0.079 328);
+  --sidebar: oklch(0.11 0.007 309);
+  --field: oklch(0.105 0.006 309 / 0.9);
+  --hover: oklch(0.236 0.016 318);
+  --tile: oklch(0.19 0.012 310 / 0.9);               /* nested tiles inside cards */
+  --frame-a: oklch(0.393 0.014 340);
+  --frame-b: oklch(0.273 0.011 338);
+  --brand-a: color-mix(in oklab, var(--primary) 82%, black);
+  --brand-b: color-mix(in oklab, var(--primary) 38%, black);
+}
+
+.dark[data-accent="purple"] { --primary: oklch(0.74 0.12 295); --ring: oklch(0.74 0.12 295); }
+.dark[data-accent="teal"] { --primary: oklch(0.78 0.09 195); --ring: oklch(0.78 0.09 195); }
+.dark[data-accent="slate"] { --primary: oklch(0.82 0.02 258); --ring: oklch(0.82 0.02 258); }
+.dark[data-bg="charcoal"] { --frame-a: oklch(0.34 0.004 260); --frame-b: oklch(0.24 0.004 260); --background: oklch(0.14 0.003 260); }
+
+html { font-size: 14px; background: var(--background); }
+html[data-density="comfortable"] { font-size: 15.5px; }
+html[data-anim="off"] *,
+html[data-anim="off"] *::before,
+html[data-anim="off"] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- surfaces ---------- */
+
+/** Mauve gradient fill: active pills, active tabs, primary actions. */
+@utility brand-fill {
+  color: var(--primary-foreground);
+  background-image: linear-gradient(135deg, color-mix(in oklab, var(--primary) 92%, white), var(--brand-a));
+  border: 1px solid oklch(1 0 0 / 0.14);
+  box-shadow: 0 6px 18px -8px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+
+/** Active pill that sits on a dark surface (nav, selected tab): mauve fading to the right. */
+@utility brand-fade {
+  color: var(--foreground);
+  background-image: linear-gradient(90deg, var(--brand-a) 0%, color-mix(in oklab, var(--brand-b) 70%, transparent) 55%, transparent 100%);
+}
+
+/** Dark pill: idle tab / round icon button. */
+@utility pill-dark {
+  background: oklch(0.1 0.006 309 / 0.92);
+  border: 1px solid oklch(1 0 0 / 0.06);
+}
+
+/** Outline pill: idle chips and secondary actions. */
+@utility pill-outline {
+  background: transparent;
+  border: 1px solid var(--input);
+}
+
+/** Soft mauve glow in a card corner. */
+@utility glow {
+  background-image: radial-gradient(120% 100% at 0% 0%, color-mix(in oklab, var(--primary) 20%, transparent), transparent 62%);
+}
+@utility glow-soft {
+  background-image: radial-gradient(110% 90% at 0% 0%, color-mix(in oklab, var(--primary) 9%, transparent), transparent 60%);
+}
+
+/** The frosted grey frame that holds the whole app. */
+@utility app-frame {
+  background-image: linear-gradient(150deg, var(--frame-a), var(--frame-b));
+  border: 1px solid oklch(1 0 0 / 0.1);
+  box-shadow: 0 30px 80px -20px oklch(0 0 0 / 0.8), inset 0 1px 0 oklch(1 0 0 / 0.12);
+}
+
+/** Page behind the frame: black with a faint mauve vignette. */
+@utility page-backdrop {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(60rem 36rem at 0% 100%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 70%),
+    radial-gradient(50rem 30rem at 100% 0%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 70%);
+}
+
+/** Inset field surface for inputs, selects and tracks. */
+@utility well {
+  background: var(--field);
+  border: 1px solid oklch(1 0 0 / 0.1);
+}
+
+@layer components {
+  .bg-card {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .bg-popover {
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+  }
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .font-mono, .tabular-nums, table { font-variant-numeric: tabular-nums; }
+
+  ::selection { background: color-mix(in oklab, var(--primary) 40%, transparent); }
+
+  * { scrollbar-width: thin; scrollbar-color: oklch(1 0 0 / 0.18) transparent; }
+
+  :where(a, button, [role="tab"], [role="switch"], [role="checkbox"], summary):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}

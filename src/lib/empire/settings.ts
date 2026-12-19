@@ -1,0 +1,49 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+
+import { lovable } from "@/integrations/lovable-client";
+import { db } from "./db";
+import { DEFAULT_SETTINGS, seedAccount, type Settings } from "./seed";
+
+function merge(raw: unknown): Settings {
+  const r = (raw && typeof raw === "object" ? raw : {}) as Partial<Settings>;
+  return {
+    ...DEFAULT_SETTINGS,
+    ...r,
+    targets: { ...DEFAULT_SETTINGS.targets, ...(r.targets ?? {}) },
+    baselines: { ...DEFAULT_SETTINGS.baselines, ...(r.baselines ?? {}) },
+  };
+}
+
+export function useSettings() {
+  const { data: session } = lovable.auth.useSession();
+  const qc = useQueryClient();
+  const query = useQuery({
+    queryKey: ["user_settings"],
+    enabled: !!session,
+    staleTime: Infinity,
+    queryFn: async (): Promise<Settings> => {
+      const { data, error } = await db.from("user_settings").select("settings").maybeSingle();
+      if (error) throw error;
+      if (data) return merge(data["settings"]);
+      const created = await seedAccount();
+      if (created) await qc.invalidateQueries({ predicate: (q) => q.queryKey[0] !== "user_settings" });
+      return DEFAULT_SETTINGS;
+    },
+  });
+  const settings = query.data ?? DEFAULT_SETTINGS;
+  const save = async (patch: Partial<Settings>) => {
+    const next = { ...settings, ...patch };
+    qc.setQueryData(["user_settings"], next);
+    const userId = session?.user.id;
+    if (!userId) return;
+    const { error } = await db
+      .from("user_settings")
+      .upsert({ user_id: userId, settings: next, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+    if (error) {
+      console.error("[user_settings]", error.message);
+      toast.error("Settings were not saved. Try again.");
+    }
+  };
+  return { settings, save, ready: query.isSuccess, failed: query.isError };
+}
