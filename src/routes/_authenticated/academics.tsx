@@ -1,12 +1,22 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { differenceInCalendarDays, parseISO } from "date-fns";
-import { ExternalLink, Pencil, Plus } from "lucide-react";
+import { ExternalLink, Pencil, Plus, Trash2 } from "lucide-react";
 
 import { useQuickActions } from "@/components/empire/AppShell";
 import { Checklist } from "@/components/empire/Checklist";
 import { RecordDialog } from "@/components/empire/RecordDialog";
 import { day, Empty, PageHeader, Panel, Tag } from "@/components/empire/ui";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useTaskActions } from "@/lib/empire/actions";
@@ -34,6 +44,7 @@ function AcademicsPage() {
   const { openTask } = useQuickActions();
   const { complete } = useTaskActions();
   const [dialog, setDialog] = useState<Row<"courses"> | "new" | null>(null);
+  const [removing, setRemoving] = useState<Row<"courses"> | null>(null);
   const list = courses.data ?? [];
   const open = (tasks.data ?? []).filter((t) => t.category === "academics" && t.status !== "done").sort((a, b) => (a.due_date ?? "9").localeCompare(b.due_date ?? "9"));
 
@@ -57,9 +68,14 @@ function AcademicsPage() {
               key={c.id}
               title={c.title ? `${c.code} — ${c.title}` : c.code}
               aside={
-                <button type="button" aria-label={`Edit ${c.code}`} onClick={() => setDialog(c)} className="rounded p-1 text-muted-foreground hover:bg-accent hover:text-foreground">
-                  <Pencil className="size-3.5" />
-                </button>
+                <div className="flex gap-0.5">
+                  <button type="button" aria-label={`Edit ${c.code}`} onClick={() => setDialog(c)} className="rounded p-1 text-muted-foreground hover:bg-accent hover:text-foreground">
+                    <Pencil className="size-3.5" />
+                  </button>
+                  <button type="button" aria-label={`Delete ${c.code}`} onClick={() => setRemoving(c)} className="rounded p-1 text-muted-foreground hover:bg-accent hover:text-destructive">
+                    <Trash2 className="size-3.5" />
+                  </button>
+                </div>
               }
             >
               <dl className="mb-2 space-y-1 text-xs">
@@ -110,6 +126,29 @@ function AcademicsPage() {
           <p className="mt-2 text-[11px] text-muted-foreground">Completing these counts toward today's progress on Home. Google Classroom sync is not connected.</p>
         </Panel>
       </div>
+      <AlertDialog open={removing !== null} onOpenChange={(o) => !o && setRemoving(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete {removing?.code}?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This removes the course and its checklist. Your weekly numbers and activity history are not affected.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={async () => {
+                if (!removing) return;
+                await d.removeWhere("checklist_items", { parent_id: removing.id });
+                await d.remove("courses", removing.id);
+                setRemoving(null);
+              }}
+            >
+              Delete course
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <RecordDialog
         open={dialog !== null}
         onOpenChange={(o) => !o && setDialog(null)}
