@@ -41,7 +41,7 @@ export const PIN_ICON_MAP: Record<string, LucideIcon> = {
 
 export function PinStrip({ page }: { page: string }) {
   const { data } = useRows("pins", "sort_order");
-  const pins = (data ?? []).filter((p) => p.page === page && p.visible).slice(0, 6);
+  const pins = (data ?? []).filter((p) => p.page === page && p.visible).slice(0, 12);
   if (pins.length === 0) return null;
   return (
     <nav aria-label="Pinned links" className="flex flex-wrap gap-1.5">

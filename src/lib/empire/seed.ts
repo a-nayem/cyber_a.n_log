@@ -53,12 +53,14 @@ export const DEFAULT_SETTINGS: Settings = {
 type PinSeed = [page: string, label: string, url: string, icon: string];
 // Only well-known public addresses. BRACU Connect and USIS are left for the owner to add.
 const PINS: PinSeed[] = [
-  ["home", "GitHub", "https://github.com", "code"],
+  ["home", "GitHub", "https://github.com/a-nayem", "code"],
   ["home", "TryHackMe", "https://tryhackme.com", "shield"],
   ["home", "LinkedIn", "https://www.linkedin.com", "briefcase"],
   ["home", "Upwork", "https://www.upwork.com", "briefcase"],
   ["home", "Gmail", "https://mail.google.com", "mail"],
   ["home", "Google Classroom", "https://classroom.google.com", "graduation"],
+  ["home", "Portfolio", "https://alifnayem.vercel.app", "globe"],
+  ["home", "Claude", "https://claude.ai/new", "cpu"],
   ["tasks", "TryHackMe", "https://tryhackme.com", "shield"],
   ["tasks", "LinkedIn", "https://www.linkedin.com", "briefcase"],
   ["projects", "GitHub", "https://github.com", "code"],
