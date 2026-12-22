@@ -79,7 +79,7 @@ function UpdatesPage() {
 
       <section
         aria-label="Source status"
-        className="mb-4 grid gap-2 rounded-lg border bg-card px-3 py-2 text-xs sm:grid-cols-3"
+        className="mb-4 grid gap-2 rounded-2xl border bg-card px-3 py-2 text-xs sm:grid-cols-3"
       >
         <p className="flex items-center gap-2">
           <span

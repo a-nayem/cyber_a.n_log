@@ -52,7 +52,7 @@ function AuthPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <form onSubmit={submit} className="w-full max-w-sm rounded-lg border bg-card p-6">
+      <form onSubmit={submit} className="w-full max-w-sm rounded-3xl border bg-card p-6">
         <p className="font-mono text-sm font-semibold tracking-[0.2em] text-primary">EMPIRE</p>
         <h1 className="mt-3 text-lg font-semibold">Sign in to your workspace</h1>
         <p className="mt-1 text-sm text-muted-foreground">

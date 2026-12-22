@@ -103,9 +103,9 @@ export function Panel({
   className?: string;
 }) {
   return (
-    <section className={cn("rounded-lg border bg-card", className)}>
+    <section className={cn("rounded-3xl border bg-card", className)}>
       {title ? (
-        <div className="flex items-center justify-between gap-2 px-5 pt-4 pb-2">
+        <div className="flex items-center justify-between gap-2 px-6 pt-5 pb-2">
           <h2 className="flex min-w-0 items-center gap-2 text-[15px] font-medium">
             {Icon ? <Icon className="size-5 shrink-0 text-champagne" aria-hidden /> : null}
             <span className="truncate">{title}</span>
@@ -113,7 +113,7 @@ export function Panel({
           {aside}
         </div>
       ) : null}
-      <div className="px-5 pt-1 pb-5">{children}</div>
+      <div className="px-6 pt-1 pb-6">{children}</div>
     </section>
   );
 }
@@ -197,7 +197,7 @@ export function Bar({
 
 export function Disconnected({ name, hint }: { name: string; hint: string }) {
   return (
-    <div className="rounded-md border border-dashed bg-field px-4 py-3 text-sm">
+    <div className="rounded-xl border border-dashed bg-field px-4 py-3 text-sm">
       <p className="flex items-center gap-2 font-medium">
         <Unplug className="size-4 shrink-0 text-muted-foreground" aria-hidden />
         {name} is not connected
@@ -231,7 +231,7 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-3 rounded-lg border bg-card px-5 py-4",
+        "flex items-center justify-between gap-3 rounded-3xl border bg-card px-5 py-4",
         flag && "border-warning/50",
         className,
       )}

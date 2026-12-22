@@ -76,7 +76,7 @@ function ProjectsPage() {
           </Button>
         }
       />
-      <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border bg-card px-3 py-2 text-xs">
+      <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border bg-card px-3 py-2 text-xs">
         <SourceTag source="GitHub" />
         {!u ? (
           <span className="text-muted-foreground">
@@ -116,7 +116,7 @@ function ProjectsPage() {
 
       <div className="grid gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
         <div className="space-y-4">
-          <div className="rounded-lg border bg-card">
+          <div className="overflow-hidden rounded-3xl border bg-card">
             {projects.isLoading ? (
               <Empty>Loading…</Empty>
             ) : list.length === 0 ? (

@@ -80,7 +80,7 @@ export function CrudSection({
       ) : rows.length === 0 ? (
         <Empty>{empty}</Empty>
       ) : (
-        <div className="overflow-x-auto rounded-md border bg-field">
+        <div className="overflow-x-auto rounded-xl border bg-field">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b bg-muted text-left text-xs text-muted-foreground">

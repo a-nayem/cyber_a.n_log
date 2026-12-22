@@ -83,7 +83,8 @@
  */
 
 :root {
-  --radius: 0.5rem;
+  --radius: 0.625rem;
+  --corner-curve: 1.7;
 }
 
 .dark {
@@ -213,6 +214,77 @@ html[data-anim="off"] *::after {
     0 0;
   background-repeat: repeat, no-repeat, no-repeat, no-repeat;
   background-attachment: fixed;
+}
+
+/*
+ * Squircle corners. A plain border-radius is a circular arc that meets the straight edge with a
+ * visible change in curvature; a superellipse eases into it, which is what makes the corners
+ * read as smooth rather than merely round. Browsers without corner-shape keep the normal radius.
+ */
+@supports (corner-shape: superellipse(1.7)) {
+  .rounded-3xl,
+  .rounded-2xl,
+  .rounded-xl {
+    corner-shape: superellipse(var(--corner-curve));
+  }
+}
+
+/* ---------- surface texture and motion ---------- */
+
+@layer components {
+  /*
+   * Panels and cards: a barely-there top-lit tonal gradient, a 1px inner highlight on the top
+   * edge, a soft grounded shadow, and very fine grain. Tuned to stay quiet: the gradient spans
+   * about 2% lightness, the highlight is 4% white, the grain is a few percent.
+   */
+  .bg-card {
+    background-image:
+      url("./assets/grain.svg"),
+      linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--card) 94%, white) 0%,
+        var(--card) 42%,
+        color-mix(in oklab, var(--card) 96%, black) 100%
+      );
+    background-size:
+      220px 220px,
+      auto;
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.045),
+      0 1px 2px oklch(0 0 0 / 0.28),
+      0 10px 24px -14px oklch(0 0 0 / 0.5);
+  }
+
+  /* Floating layers: a bit more depth, same inner highlight. */
+  .bg-popover {
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.05),
+      0 12px 32px -12px oklch(0 0 0 / 0.6);
+  }
+}
+
+@layer base {
+  /* Soft, consistent state changes on everything interactive. */
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [role="tab"],
+  [role="switch"],
+  [role="checkbox"],
+  [role="progressbar"] > div {
+    transition-property: background-color, border-color, color, box-shadow, opacity, width;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  /* Focus: a crisp cyan outline plus a soft ring, instead of a hard offset box. */
+  :where(input, select, textarea):focus-visible {
+    outline: none;
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 22%, transparent);
+  }
 }
 
 html[data-bg="plain"] .page-backdrop {

@@ -401,7 +401,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <main className="min-h-0 flex-1 overflow-y-auto">
               <div className="mx-auto max-w-[1400px] p-3 md:p-6">
                 {failed ? (
-                  <p className="mb-3 rounded-md border border-destructive/40 bg-destructive/10 px-4 py-2 text-sm text-destructive">
+                  <p className="mb-3 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-2 text-sm text-destructive">
                     Your saved data could not be loaded. Reload the page to try again.
                   </p>
                 ) : null}
