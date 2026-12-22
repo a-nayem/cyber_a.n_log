@@ -97,7 +97,7 @@ function AiLabPage() {
               })
             }
             className={cn(
-              "h-9 rounded-full px-5 text-sm transition-colors",
+              "h-9 rounded-md px-4 text-sm transition-colors",
               tab === k
                 ? "brand-fill font-medium"
                 : "pill-dark text-muted-foreground hover:text-foreground",

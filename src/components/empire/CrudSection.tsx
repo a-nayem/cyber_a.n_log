@@ -80,10 +80,10 @@ export function CrudSection({
       ) : rows.length === 0 ? (
         <Empty>{empty}</Empty>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-white/8 bg-field/60">
+        <div className="overflow-x-auto rounded-md border bg-field">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b bg-white/5 text-left text-xs text-muted-foreground">
+              <tr className="border-b bg-muted text-left text-xs text-muted-foreground">
                 {columns.map((c) => (
                   <th key={c.key} className="px-3 py-1.5 font-medium whitespace-nowrap">
                     {c.label}

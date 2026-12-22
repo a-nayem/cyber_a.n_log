@@ -260,10 +260,10 @@ function SettingsPage() {
                 })
               }
               className={cn(
-                "h-9 rounded-full px-4 text-left text-sm whitespace-nowrap transition-colors",
+                "h-9 rounded-md px-3 text-left text-sm whitespace-nowrap transition-colors",
                 tab === k
                   ? "brand-fill font-medium"
-                  : "text-muted-foreground hover:bg-white/6 hover:text-foreground",
+                  : "text-muted-foreground hover:bg-hover hover:text-foreground",
               )}
             >
               {label}
@@ -280,10 +280,8 @@ function SettingsPage() {
                   value={s.accent}
                   onChange={(accent) => save({ accent })}
                   options={[
-                    ["blue", "Mauve"],
-                    ["purple", "Purple"],
-                    ["teal", "Teal"],
-                    ["slate", "Slate grey"],
+                    ["cyan", "Muted cyan"],
+                    ["champagne", "Champagne"],
                   ]}
                 />
               </Field>
@@ -293,8 +291,8 @@ function SettingsPage() {
                   value={s.background}
                   onChange={(background) => save({ background })}
                   options={[
-                    ["navy", "Deep navy"],
-                    ["charcoal", "Charcoal"],
+                    ["dunes", "Dune contours"],
+                    ["plain", "Plain charcoal"],
                   ]}
                 />
               </Field>

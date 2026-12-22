@@ -59,89 +59,70 @@
   --color-ring-offset-background: var(--background);
   --color-sidebar: var(--sidebar);
   --color-field: var(--field);
-  --color-brand-a: var(--brand-a);
-  --color-brand-b: var(--brand-b);
   --color-tile: var(--tile);
   --color-hover: var(--hover);
+  --color-champagne: var(--champagne);
+  --color-faint: var(--faint);
   --color-success: var(--success);
   --color-warning: var(--warning);
-  --color-violet: var(--violet);
-  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 /*
- * EMPIRE - Graphite Engineering Workspace.
- * Layered, mostly solid surfaces: workspace (deepest) < sidebar < panels < popovers, with an inset
- * "field" surface for inputs. Thin slate borders do the separating, blue is reserved for primary
- * actions, active navigation, selected tabs and focus, violet is for AI context only, and
- * green/amber/red mean status and nothing else. Cards (bg-card) are transparent frosted glass
- * over the workspace; floating layers (bg-popover) are a denser glass. The app is dark-only.
- */
-
-/*
- * EMPIRE - Helios look.
- * Near-black cards with soft mauve glows sit on a frosted grey-mauve frame. Controls are pills:
- * outlined when idle, mauve gradient when active. The sidebar is a separate black panel whose
- * active item fades from mauve into the panel. Dark-only.
- * Cards (bg-card) are translucent so the Home starfield shows through; floating layers
- * (bg-popover) are denser. Status colours (green/amber/red) mean status and nothing else.
+ * EMPIRE - Dusk & Sand.
+ * Warm charcoal workspace, a darker sidebar, graphite panels and slightly lighter elevated layers,
+ * separated by thin warm-grey borders (no glass, no glow). Muted cyan is the interactive accent
+ * (active navigation, focus, selected controls, progress, connection state). Champagne is a
+ * secondary accent, used sparingly for emphasis. Everything else is warm neutral text and
+ * surfaces. Semantic colours are restrained and stay inside the palette. Dark-only.
+ *
+ * Palette (hex -> oklch):
+ *   workspace #1D1C20  sidebar #171619  panel #252326  elevated #302D30  border #403B3D
+ *   cyan #79B9B7  champagne #D2B995  text #EEE9E1  text-2 #B3AAA0  faint #817B7B
  */
 
 :root {
-  --radius: 1rem;
+  --radius: 0.5rem;
 }
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.139 0.008 315);
-  --foreground: oklch(0.956 0.006 334);
-  --card: oklch(0.154 0.007 315 / 0.84);
-  --card-foreground: oklch(0.956 0.006 334);
-  --popover: oklch(0.15 0.008 315 / 0.94);
-  --popover-foreground: oklch(0.956 0.006 334);
-  --primary: oklch(0.777 0.079 328); /* mauve */
-  --primary-foreground: oklch(0.183 0.022 323);
-  --secondary: oklch(0.208 0.013 315);
-  --secondary-foreground: oklch(0.956 0.006 334);
-  --muted: oklch(0.18 0.01 312);
-  --muted-foreground: oklch(0.684 0.016 332);
-  --accent: oklch(0.236 0.016 318);
-  --accent-foreground: oklch(0.97 0.006 334);
-  --destructive: oklch(0.715 0.144 16);
-  --destructive-foreground: oklch(0.17 0.02 16);
-  --success: oklch(0.788 0.152 155);
-  --warning: oklch(0.805 0.121 79);
-  --violet: oklch(0.708 0.147 295); /* AI context only */
-  --border: oklch(1 0 0 / 0.09);
-  --input: oklch(0.88 0.012 330 / 0.55); /* outline pill border */
-  --ring: oklch(0.777 0.079 328);
-  --sidebar: oklch(0.11 0.007 309);
-  --field: oklch(0.105 0.006 309 / 0.9);
-  --hover: oklch(0.236 0.016 318);
-  --tile: oklch(0.19 0.012 310 / 0.9); /* nested tiles inside cards */
-  --frame-a: oklch(0.393 0.014 340);
-  --frame-b: oklch(0.273 0.011 338);
-  --brand-a: color-mix(in oklab, var(--primary) 82%, black);
-  --brand-b: color-mix(in oklab, var(--primary) 38%, black);
+  --background: oklch(0.229 0.008 297);
+  --foreground: oklch(0.936 0.012 80);
+  --card: oklch(0.26 0.006 315);
+  --card-foreground: oklch(0.936 0.012 80);
+  --popover: oklch(0.301 0.007 326);
+  --popover-foreground: oklch(0.936 0.012 80);
+  --primary: oklch(0.742 0.066 193); /* muted cyan */
+  --primary-foreground: oklch(0.2 0.012 200);
+  --secondary: oklch(0.26 0.006 315);
+  --secondary-foreground: oklch(0.936 0.012 80);
+  --muted: oklch(0.275 0.006 320);
+  --muted-foreground: oklch(0.743 0.018 70); /* secondary text */
+  --faint: oklch(0.588 0.007 17); /* muted text, placeholders, inactive icons */
+  --accent: oklch(0.301 0.007 326);
+  --accent-foreground: oklch(0.936 0.012 80);
+  --champagne: oklch(0.798 0.056 77);
+  --destructive: oklch(0.68 0.115 25);
+  --destructive-foreground: oklch(0.18 0.02 25);
+  --success: oklch(0.742 0.066 193); /* positive states reuse muted cyan */
+  --warning: oklch(0.798 0.056 77);
+  --border: oklch(0.358 0.008 351);
+  --input: oklch(0.4 0.008 351);
+  --ring: oklch(0.742 0.066 193);
+  --sidebar: oklch(0.203 0.006 301);
+  --field: oklch(0.215 0.006 305);
+  --hover: oklch(0.301 0.007 326);
+  --tile: oklch(0.285 0.007 322); /* nested rows and tiles inside panels */
 }
 
-.dark[data-accent="purple"] {
-  --primary: oklch(0.74 0.12 295);
-  --ring: oklch(0.74 0.12 295);
-}
-.dark[data-accent="teal"] {
-  --primary: oklch(0.78 0.09 195);
-  --ring: oklch(0.78 0.09 195);
-}
-.dark[data-accent="slate"] {
-  --primary: oklch(0.82 0.02 258);
-  --ring: oklch(0.82 0.02 258);
-}
-.dark[data-bg="charcoal"] {
-  --frame-a: oklch(0.34 0.004 260);
-  --frame-b: oklch(0.24 0.004 260);
-  --background: oklch(0.14 0.003 260);
+/* The only alternate accent: champagne instead of cyan. */
+.dark[data-accent="champagne"] {
+  --primary: oklch(0.798 0.056 77);
+  --primary-foreground: oklch(0.2 0.02 70);
+  --ring: oklch(0.798 0.056 77);
+  --success: oklch(0.798 0.056 77);
 }
 
 html {
@@ -170,97 +151,78 @@ html[data-anim="off"] *::after {
 
 /* ---------- surfaces ---------- */
 
-/** Mauve gradient fill: active pills, active tabs, primary actions. */
+/** Primary action and selected tab: solid muted cyan with dark text. */
 @utility brand-fill {
   color: var(--primary-foreground);
-  background-image: linear-gradient(
-    135deg,
-    color-mix(in oklab, var(--primary) 92%, white),
-    var(--brand-a)
-  );
-  border: 1px solid oklch(1 0 0 / 0.14);
-  box-shadow: 0 6px 18px -8px color-mix(in oklab, var(--primary) 70%, transparent);
+  background: var(--primary);
+  border: 1px solid transparent;
+  &:hover {
+    background: color-mix(in oklab, var(--primary) 88%, white);
+  }
 }
 
-/** Active pill that sits on a dark surface (nav, selected tab): mauve fading to the right. */
+/** Active navigation item: faint cyan tint with a cyan indicator on the leading edge. */
 @utility brand-fade {
   color: var(--foreground);
-  background-image: linear-gradient(
-    90deg,
-    var(--brand-a) 0%,
-    color-mix(in oklab, var(--brand-b) 70%, transparent) 55%,
-    transparent 100%
-  );
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+  box-shadow: inset 2px 0 0 var(--primary);
 }
 
-/** Dark pill: idle tab / round icon button. */
+/** Secondary surface: graphite with a thin warm-grey border (idle tabs, secondary buttons). */
 @utility pill-dark {
-  background: oklch(0.1 0.006 309 / 0.92);
-  border: 1px solid oklch(1 0 0 / 0.06);
+  background: var(--card);
+  border: 1px solid var(--border);
+  &:hover {
+    background: var(--hover);
+  }
 }
 
-/** Outline pill: idle chips and secondary actions. */
+/** Outline control: transparent with a warm-grey border (chips and quiet actions). */
 @utility pill-outline {
   background: transparent;
   border: 1px solid var(--input);
+  &:hover {
+    background: color-mix(in oklab, var(--hover) 60%, transparent);
+  }
 }
 
-/** Soft mauve glow in a card corner. */
-@utility glow {
-  background-image: radial-gradient(
-    120% 100% at 0% 0%,
-    color-mix(in oklab, var(--primary) 20%, transparent),
-    transparent 62%
-  );
-}
-@utility glow-soft {
-  background-image: radial-gradient(
-    110% 90% at 0% 0%,
-    color-mix(in oklab, var(--primary) 9%, transparent),
-    transparent 60%
-  );
-}
-
-/** The frosted grey frame that holds the whole app. */
-@utility app-frame {
-  background-image: linear-gradient(150deg, var(--frame-a), var(--frame-b));
-  border: 1px solid oklch(1 0 0 / 0.1);
-  box-shadow:
-    0 30px 80px -20px oklch(0 0 0 / 0.8),
-    inset 0 1px 0 oklch(1 0 0 / 0.12);
-}
-
-/** Page behind the frame: black with a faint mauve vignette. */
+/** Page background: warm charcoal, faint dune contours, soft champagne ambient light, fine grain. */
 @utility page-backdrop {
   background-color: var(--background);
   background-image:
+    url("./assets/grain.svg"), url("./assets/dunes.svg"),
     radial-gradient(
-      60rem 36rem at 0% 100%,
-      color-mix(in oklab, var(--primary) 14%, transparent),
+      52rem 30rem at 92% -6%,
+      color-mix(in oklab, var(--champagne) 7%, transparent),
       transparent 70%
     ),
     radial-gradient(
-      50rem 30rem at 100% 0%,
-      color-mix(in oklab, var(--primary) 10%, transparent),
+      46rem 28rem at 4% 108%,
+      color-mix(in oklab, var(--primary) 5%, transparent),
       transparent 70%
     );
+  background-size:
+    220px 220px,
+    cover,
+    auto,
+    auto;
+  background-position:
+    0 0,
+    center bottom,
+    0 0,
+    0 0;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
+}
+
+html[data-bg="plain"] .page-backdrop {
+  background-image: none;
 }
 
 /** Inset field surface for inputs, selects and tracks. */
 @utility well {
   background: var(--field);
-  border: 1px solid oklch(1 0 0 / 0.1);
-}
-
-@layer components {
-  .bg-card {
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-  }
-  .bg-popover {
-    -webkit-backdrop-filter: blur(20px) saturate(1.4);
-    backdrop-filter: blur(20px) saturate(1.4);
-  }
+  border: 1px solid var(--input);
 }
 
 @layer base {
@@ -282,12 +244,16 @@ html[data-anim="off"] *::after {
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--primary) 40%, transparent);
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: oklch(1 0 0 / 0.18) transparent;
+    scrollbar-color: oklch(0.45 0.01 350) transparent;
+  }
+
+  ::placeholder {
+    color: var(--faint);
   }
 
   :where(a, button, [role="tab"], [role="switch"], [role="checkbox"], summary):focus-visible {

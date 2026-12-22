@@ -4,7 +4,6 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -49,7 +48,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
-import { Starfield } from "@/components/empire/Starfield";
 import { supabase } from "@/integrations/supabase/client";
 import { useDb, useRows, type Values } from "@/lib/empire/db";
 import { experimentFields, leadFields, taskFields } from "@/lib/empire/fields";
@@ -98,14 +96,14 @@ export function GlobalSearch({ className, large }: { className?: string; large?:
         setQ("");
       }}
     >
-      <Search className="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-muted-foreground" />
+      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-faint" />
       <Input
         id="global-search"
         value={q}
         onChange={(e) => setQ(e.target.value)}
         aria-label="Search Google or enter a web address"
         placeholder="Search Google or enter a web address   /"
-        className={cn("pl-11", large ? "h-12 text-base" : "h-10")}
+        className={cn("pl-9", large ? "h-11 text-base" : "h-9")}
         autoComplete="off"
       />
     </form>
@@ -147,7 +145,7 @@ function NavLinks({
   return (
     <nav
       aria-label={bottom ? "Settings" : "Pages"}
-      className={cn("space-y-1 px-3", bottom ? "pb-1" : "flex-1 pt-2")}
+      className={cn("space-y-0.5 px-2.5", bottom ? "pb-1" : "flex-1 pt-3")}
     >
       {items.map(({ item, i }) => (
         <Link
@@ -157,19 +155,19 @@ function NavLinks({
           title={`${item.label} (Alt+${i + 1})`}
           onClick={onNavigate}
           className={cn(
-            "group relative flex h-11 items-center gap-3 rounded-2xl text-[15px] text-muted-foreground transition-colors duration-150 hover:bg-white/6 hover:text-foreground",
-            collapsed ? "justify-center px-0" : "px-4",
+            "group relative flex h-9 items-center gap-3 rounded-md text-sm text-muted-foreground transition-colors duration-150 hover:bg-hover hover:text-foreground",
+            collapsed ? "justify-center px-0" : "px-3",
           )}
           activeProps={{
-            className: "brand-fade text-foreground! font-medium hover:bg-transparent",
+            className: "brand-fade text-foreground! font-medium hover:bg-primary/15",
             "aria-current": "page",
           }}
         >
-          <item.icon className="size-5 shrink-0" />
+          <item.icon className="size-[18px] shrink-0 text-faint transition-colors duration-150 group-hover:text-foreground group-aria-[current=page]:text-primary" />
           <span className={cn("truncate", collapsed ? "sr-only" : "")}>{item.label}</span>
           <span
             className={cn(
-              "ml-auto font-mono text-[10px] opacity-50",
+              "ml-auto font-mono text-[10px] text-faint",
               collapsed ? "sr-only" : "hidden lg:inline",
             )}
           >
@@ -192,7 +190,6 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const [palette, setPalette] = useState(false);
   const [drawer, setDrawer] = useState(false);
-  const mainRef = useRef<HTMLElement>(null);
   const [paletteQuery, setPaletteQuery] = useState("");
   const [task, setTask] = useState<Values | null>(null);
   const [lead, setLead] = useState(false);
@@ -277,23 +274,23 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <Ctx.Provider value={actions}>
-      <div className="page-backdrop h-screen p-2 text-foreground md:p-5">
-        <div className="app-frame flex h-full gap-2.5 overflow-hidden rounded-[28px] p-2.5 md:gap-3 md:p-3">
+      <div className="page-backdrop flex h-screen text-foreground">
+        <div className="flex h-full w-full overflow-hidden">
           <aside
             className={cn(
-              "hidden shrink-0 flex-col rounded-3xl bg-sidebar md:flex",
-              collapsed ? "w-[4.75rem]" : "w-60",
+              "hidden shrink-0 flex-col border-r bg-sidebar md:flex",
+              collapsed ? "w-[4.25rem]" : "w-56",
             )}
           >
             <div
               className={cn(
-                "flex h-20 items-center",
-                collapsed ? "justify-center" : "gap-2.5 px-6",
+                "flex h-14 items-center border-b",
+                collapsed ? "justify-center" : "gap-2.5 px-5",
               )}
             >
-              <Crown className="size-6 shrink-0 text-primary" aria-hidden />
+              <Crown className="size-5 shrink-0 text-champagne" aria-hidden />
               {collapsed ? null : (
-                <span className="text-lg font-medium tracking-[0.14em]">EMPIRE</span>
+                <span className="text-sm font-medium tracking-[0.18em]">EMPIRE</span>
               )}
             </div>
             <NavLinks collapsed={collapsed} />
@@ -303,25 +300,25 @@ export function AppShell({ children }: { children: ReactNode }) {
               onClick={() => save({ sidebarCollapsed: !collapsed })}
               aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
               className={cn(
-                "mx-3 mt-1 mb-3 flex h-11 items-center gap-3 rounded-2xl text-sm text-muted-foreground transition-colors hover:bg-white/6 hover:text-foreground",
-                collapsed ? "justify-center" : "px-4",
+                "mx-2.5 mt-1 mb-3 flex h-9 items-center gap-3 rounded-md text-sm text-muted-foreground transition-colors duration-150 hover:bg-hover hover:text-foreground",
+                collapsed ? "justify-center" : "px-3",
               )}
             >
-              <PanelLeft className="size-5 shrink-0" />
+              <PanelLeft className="size-[18px] shrink-0 text-faint" />
               {collapsed ? null : "Collapse"}
             </button>
           </aside>
 
-          <div className="flex min-w-0 flex-1 flex-col gap-3">
-            <header className="flex min-h-12 shrink-0 items-center gap-2 px-1 md:gap-3 md:px-2">
+          <div className="flex min-w-0 flex-1 flex-col">
+            <header className="flex h-14 shrink-0 items-center gap-2 border-b bg-background/70 px-3 md:gap-3 md:px-5">
               <Button
                 variant="secondary"
                 size="icon"
-                className="size-10 md:hidden"
+                className="size-9 md:hidden"
                 aria-label="Open navigation"
                 onClick={() => setDrawer(true)}
               >
-                <Menu className="size-[18px]" />
+                <Menu className="size-4" />
               </Button>
               <p
                 className="hidden shrink-0 font-mono text-xs text-foreground/70 lg:block"
@@ -343,19 +340,19 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <Button
                   variant="secondary"
                   size="sm"
-                  className="h-10 gap-1.5 px-4 text-foreground/80"
+                  className="h-9 gap-1.5 px-3 text-foreground/85"
                   onClick={() => setPalette(true)}
                   aria-label="Open command palette"
                 >
-                  <CommandIcon className="size-4" />
+                  <CommandIcon className="size-4 text-faint" />
                   <span className="hidden sm:inline">Commands</span>
-                  <kbd className="hidden rounded-full bg-white/8 px-1.5 font-mono text-[10px] sm:inline">
+                  <kbd className="hidden rounded border bg-muted px-1.5 font-mono text-[10px] text-muted-foreground sm:inline">
                     Ctrl K
                   </kbd>
                 </Button>
-                <Button asChild variant="secondary" size="icon" className="size-10">
+                <Button asChild variant="secondary" size="icon" className="size-9">
                   <Link to="/updates" aria-label="Open updates">
-                    <Bell className="size-[18px]" />
+                    <Bell className="size-4" />
                   </Link>
                 </Button>
                 <DropdownMenu>
@@ -363,13 +360,13 @@ export function AppShell({ children }: { children: ReactNode }) {
                     <Button
                       variant="secondary"
                       size="icon"
-                      className="size-10 overflow-hidden p-0"
+                      className="size-9 overflow-hidden p-0"
                       aria-label="Account menu"
                     >
                       {user?.image ? (
                         <img src={user.image} alt="" className="size-full object-cover" />
                       ) : (
-                        <User className="size-[18px]" />
+                        <User className="size-4" />
                       )}
                     </Button>
                   </DropdownMenuTrigger>
@@ -401,33 +398,27 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </DropdownMenu>
               </div>
             </header>
-            <div className="relative min-h-0 flex-1 overflow-hidden rounded-3xl">
-              {pathname === "/" ? <Starfield scrollRef={mainRef} /> : null}
-              <main ref={mainRef} className="relative h-full overflow-y-auto">
-                <div className="mx-auto max-w-[1400px] p-1 md:p-2">
-                  {failed ? (
-                    <p className="mb-3 rounded-2xl border border-destructive/40 bg-destructive/10 px-4 py-2 text-sm text-destructive">
-                      Your saved data could not be loaded. Reload the page to try again.
-                    </p>
-                  ) : null}
-                  {children}
-                </div>
-              </main>
-            </div>
+            <main className="min-h-0 flex-1 overflow-y-auto">
+              <div className="mx-auto max-w-[1400px] p-3 md:p-6">
+                {failed ? (
+                  <p className="mb-3 rounded-md border border-destructive/40 bg-destructive/10 px-4 py-2 text-sm text-destructive">
+                    Your saved data could not be loaded. Reload the page to try again.
+                  </p>
+                ) : null}
+                {children}
+              </div>
+            </main>
           </div>
         </div>
       </div>
 
       <Sheet open={drawer} onOpenChange={setDrawer}>
-        <SheetContent
-          side="left"
-          className="flex w-72 flex-col gap-0 rounded-r-3xl border-0 bg-sidebar p-0"
-        >
+        <SheetContent side="left" className="flex w-72 flex-col gap-0 border-r bg-sidebar p-0">
           <SheetTitle className="sr-only">Navigation</SheetTitle>
           <SheetDescription className="sr-only">Go to a page</SheetDescription>
-          <div className="flex h-20 items-center gap-2.5 px-6">
-            <Crown className="size-6 text-primary" aria-hidden />
-            <span className="text-lg font-medium tracking-[0.14em]">EMPIRE</span>
+          <div className="flex h-14 items-center gap-2.5 border-b px-5">
+            <Crown className="size-5 text-champagne" aria-hidden />
+            <span className="text-sm font-medium tracking-[0.18em]">EMPIRE</span>
           </div>
           <NavLinks collapsed={false} onNavigate={() => setDrawer(false)} />
           <NavLinks collapsed={false} bottom onNavigate={() => setDrawer(false)} />

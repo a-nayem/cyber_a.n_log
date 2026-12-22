@@ -236,7 +236,7 @@ function HomePage() {
                 })}
           />
         </div>
-        <div className="flex items-center justify-center rounded-3xl border bg-card glow-soft p-4">
+        <div className="flex items-center justify-center rounded-lg border bg-card p-4">
           <ProgressCircle percent={percent} />
         </div>
       </div>

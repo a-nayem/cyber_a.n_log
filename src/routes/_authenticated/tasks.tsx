@@ -127,7 +127,7 @@ function TasksPage() {
 
       <section
         aria-label="Weekly quota"
-        className="mb-4 grid grid-cols-2 gap-x-4 gap-y-2 rounded-3xl border bg-card glow-soft px-3 py-2.5 md:grid-cols-3 xl:grid-cols-6"
+        className="mb-4 grid grid-cols-2 gap-x-4 gap-y-2 rounded-lg border bg-card px-3 py-2.5 md:grid-cols-3 xl:grid-cols-6"
       >
         {quota.map((q) => (
           <div key={q.key}>
@@ -158,7 +158,7 @@ function TasksPage() {
                   aria-selected={view === v}
                   onClick={() => navigate({ to: ".", search: v === "all" ? {} : { view: v } })}
                   className={cn(
-                    "h-8 rounded-full px-4 text-xs capitalize transition-colors",
+                    "h-8 rounded-md px-3 text-xs capitalize transition-colors",
                     view === v
                       ? "brand-fill font-medium"
                       : "pill-dark text-muted-foreground hover:text-foreground",
@@ -209,7 +209,7 @@ function TasksPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border bg-card glow-soft">
+          <div className="rounded-lg border bg-card">
             <form onSubmit={quickAdd} className="flex items-center gap-2 border-b px-3 py-1.5">
               <Plus className="size-4 shrink-0 text-muted-foreground" />
               <Input

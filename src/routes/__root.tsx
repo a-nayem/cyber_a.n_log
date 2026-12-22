@@ -26,7 +26,7 @@ function NotFoundComponent() {
         <div className="mt-6">
           <Link
             to="/"
-            className="brand-fill inline-flex items-center justify-center rounded-full px-5 py-2 text-sm font-medium transition hover:brightness-110"
+            className="brand-fill inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors"
           >
             Go home
           </Link>
@@ -58,13 +58,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="brand-fill inline-flex items-center justify-center rounded-full px-5 py-2 text-sm font-medium transition hover:brightness-110"
+            className="brand-fill inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors"
           >
             Try again
           </button>
           <a
             href="/"
-            className="pill-outline inline-flex items-center justify-center rounded-full px-5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-white/8"
+            className="pill-outline inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-hover"
           >
             Go home
           </a>
@@ -107,7 +107,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "icon", href: "/favicon.ico", sizes: "any" },

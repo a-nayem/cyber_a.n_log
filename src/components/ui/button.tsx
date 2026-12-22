@@ -6,16 +6,16 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border text-sm font-medium cursor-pointer transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-45 disabled:cursor-not-allowed aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border text-sm font-medium cursor-pointer transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-45 disabled:cursor-not-allowed aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "brand-fill hover:brightness-110",
+        default: "brand-fill",
         destructive:
           "border-destructive/45 bg-destructive/10 text-destructive hover:bg-destructive/20",
-        outline: "pill-outline text-foreground hover:bg-white/8",
+        outline: "pill-outline text-foreground hover:bg-hover",
         secondary: "pill-dark text-secondary-foreground hover:bg-hover",
-        ghost: "border-transparent text-muted-foreground hover:bg-white/8 hover:text-foreground",
+        ghost: "border-transparent text-muted-foreground hover:bg-hover hover:text-foreground",
         link: "border-transparent text-primary underline-offset-4 hover:underline",
       },
       size: {

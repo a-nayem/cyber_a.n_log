@@ -53,7 +53,7 @@ export function PinStrip({ page }: { page: string }) {
             href={p.url}
             target="_blank"
             rel="noreferrer"
-            className="pill-outline inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-xs text-foreground/85 transition-colors duration-150 hover:bg-white/8 hover:text-foreground"
+            className="pill-outline inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs text-foreground/85 transition-colors duration-150 hover:bg-hover hover:text-foreground"
           >
             <Icon className="size-3.5 shrink-0" />
             {p.label}
@@ -79,7 +79,7 @@ export function PageHeader({
     <header className="mb-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
-          <h1 className="text-[28px] leading-8 font-normal tracking-tight">{title}</h1>
+          <h1 className="text-2xl leading-8 font-medium tracking-tight">{title}</h1>
           <p className="mt-0.5 text-xs text-muted-foreground">{purpose}</p>
         </div>
         {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
@@ -103,11 +103,11 @@ export function Panel({
   className?: string;
 }) {
   return (
-    <section className={cn("rounded-3xl border bg-card glow-soft", className)}>
+    <section className={cn("rounded-lg border bg-card", className)}>
       {title ? (
         <div className="flex items-center justify-between gap-2 px-5 pt-4 pb-2">
-          <h2 className="flex min-w-0 items-center gap-2 text-base font-normal">
-            {Icon ? <Icon className="size-[18px] shrink-0 text-primary" aria-hidden /> : null}
+          <h2 className="flex min-w-0 items-center gap-2 text-[15px] font-medium">
+            {Icon ? <Icon className="size-5 shrink-0 text-champagne" aria-hidden /> : null}
             <span className="truncate">{title}</span>
           </h2>
           {aside}
@@ -127,12 +127,12 @@ export function Tag({
   tone = "muted",
 }: {
   children: ReactNode;
-  tone?: "muted" | "primary" | "violet" | "warning" | "success" | "danger";
+  tone?: "muted" | "primary" | "champagne" | "warning" | "success" | "danger";
 }) {
   const tones = {
     muted: "border-input/70 text-muted-foreground",
     primary: "border-primary/35 bg-primary/10 text-primary",
-    violet: "border-violet/35 bg-violet/10 text-violet",
+    champagne: "border-champagne/35 bg-champagne/10 text-champagne",
     warning: "border-warning/35 bg-warning/10 text-warning",
     success: "border-success/35 bg-success/10 text-success",
     danger: "border-destructive/40 bg-destructive/10 text-destructive",
@@ -140,7 +140,7 @@ export function Tag({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] leading-4 font-medium whitespace-nowrap",
+        "inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] leading-4 font-medium whitespace-nowrap",
         tones[tone],
       )}
     >
@@ -171,12 +171,12 @@ export function Bar({
 }: {
   value: number;
   max: number;
-  tone?: "primary" | "violet" | "success" | "muted";
+  tone?: "primary" | "champagne" | "success" | "muted";
 }) {
   const pct = max <= 0 ? 0 : Math.min(100, Math.round((value / max) * 100));
   const bg =
-    tone === "violet"
-      ? "bg-violet"
+    tone === "champagne"
+      ? "bg-champagne"
       : tone === "success"
         ? "bg-success"
         : tone === "muted"
@@ -184,7 +184,7 @@ export function Bar({
           : "bg-primary";
   return (
     <div
-      className="h-1.5 w-full overflow-hidden rounded-full bg-white/10"
+      className="h-1.5 w-full overflow-hidden rounded-full bg-border"
       role="progressbar"
       aria-valuenow={pct}
       aria-valuemin={0}
@@ -197,7 +197,7 @@ export function Bar({
 
 export function Disconnected({ name, hint }: { name: string; hint: string }) {
   return (
-    <div className="rounded-2xl border border-dashed bg-field px-4 py-3 text-sm">
+    <div className="rounded-md border border-dashed bg-field px-4 py-3 text-sm">
       <p className="flex items-center gap-2 font-medium">
         <Unplug className="size-4 shrink-0 text-muted-foreground" aria-hidden />
         {name} is not connected
@@ -231,20 +231,20 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-3 rounded-3xl border bg-card glow px-5 py-4",
+        "flex items-center justify-between gap-3 rounded-lg border bg-card px-5 py-4",
         flag && "border-warning/50",
         className,
       )}
     >
       <div className="min-w-0">
         <p className="flex items-center gap-2 text-[13px] text-foreground/85">
-          <Icon className="size-[18px] shrink-0 text-primary" aria-hidden />
+          <Icon className="size-[18px] shrink-0 text-muted-foreground" aria-hidden />
           <span className="truncate">{label}</span>
         </p>
         {note ? <p className="mt-0.5 text-[11px] text-muted-foreground">{note}</p> : null}
         {flag ? <p className="mt-0.5 text-[11px] font-medium text-warning">{flag}</p> : null}
       </div>
-      <p className="shrink-0 text-3xl font-light tabular-nums">
+      <p className="shrink-0 text-3xl font-medium tabular-nums">
         {value}
         {of !== undefined ? <span className="text-sm text-muted-foreground"> / {of}</span> : null}
       </p>

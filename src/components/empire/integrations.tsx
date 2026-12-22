@@ -185,7 +185,7 @@ export function AiUsagePanel() {
       {providers.map((p) => {
         const max = Math.max(...p.days.map((d) => d.usd), 0.0001);
         return (
-          <div key={p.provider} className="rounded-2xl border bg-field/60 p-4">
+          <div key={p.provider} className="rounded-md border bg-field/60 p-4">
             <div className="flex items-baseline justify-between">
               <p className="text-sm font-medium">{p.provider}</p>
               <Tag>last 30 days</Tag>
