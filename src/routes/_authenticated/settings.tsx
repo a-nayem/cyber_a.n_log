@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 import { NAV } from "@/components/empire/AppShell";
+import { LookPicker, PalettePicker } from "@/components/empire/appearance";
 import { CrudSection } from "@/components/empire/CrudSection";
 import { PageHeader, Panel, Tag } from "@/components/empire/ui";
 import { Button } from "@/components/ui/button";
@@ -58,6 +59,21 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
         {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
       </div>
       <div className="shrink-0">{children}</div>
+    </div>
+  );
+}
+
+/** A setting whose control needs the full width, so the label sits above it. */
+function Stacked({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+  return (
+    <div className="border-b py-3 last:border-b-0">
+      <p className="text-sm">{label}</p>
+      {hint ? (
+        <p className="mb-2.5 text-xs text-muted-foreground">{hint}</p>
+      ) : (
+        <div className="mb-2.5" />
+      )}
+      {children}
     </div>
   );
 }
@@ -274,25 +290,20 @@ function SettingsPage() {
         <div className="min-w-0">
           {tab === "appearance" ? (
             <Panel title="Appearance">
-              <Field label="Accent colour">
-                <Choice
-                  label="Accent colour"
-                  value={s.accent}
-                  onChange={(accent) => save({ accent })}
-                  options={[
-                    ["cyan", "Muted cyan"],
-                    ["champagne", "Champagne"],
-                  ]}
-                />
-              </Field>
+              <Stacked label="Theme" hint="The look of panels, corners and backgrounds">
+                <LookPicker value={s.look} onChange={(look) => save({ look })} />
+              </Stacked>
+              <Stacked label="Colour palette" hint="Works with either theme">
+                <PalettePicker value={s.palette} onChange={(palette) => save({ palette })} />
+              </Stacked>
               <Field label="Background">
                 <Choice
                   label="Background"
                   value={s.background}
                   onChange={(background) => save({ background })}
                   options={[
-                    ["dunes", "Dune contours"],
-                    ["plain", "Plain charcoal"],
+                    ["dunes", s.look === "glass" ? "Ambient glow" : "Dune contours"],
+                    ["plain", "Plain"],
                   ]}
                 />
               </Field>

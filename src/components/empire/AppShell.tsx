@@ -199,11 +199,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     const el = document.documentElement;
     el.classList.add("dark"); // EMPIRE is dark-only
-    el.dataset["accent"] = settings.accent;
+    el.dataset["look"] = settings.look;
+    el.dataset["palette"] = settings.palette;
     el.dataset["bg"] = settings.background;
     el.dataset["density"] = settings.density;
     el.dataset["anim"] = settings.animations ? "on" : "off";
-  }, [settings.accent, settings.background, settings.density, settings.animations]);
+  }, [settings.look, settings.palette, settings.background, settings.density, settings.animations]);
 
   const runSearch = useCallback(
     (query: string) => {

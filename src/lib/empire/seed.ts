@@ -4,7 +4,8 @@ import { ymd } from "./metrics";
 
 export interface Settings {
   theme: "dark" | "light";
-  accent: "cyan" | "champagne";
+  look: "dusk" | "glass";
+  palette: "dusk" | "arctic" | "fjord" | "ember";
   background: "dunes" | "plain";
   density: "compact" | "comfortable";
   animations: boolean;
@@ -24,7 +25,8 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   theme: "dark",
-  accent: "cyan",
+  look: "dusk",
+  palette: "dusk",
   background: "dunes",
   density: "compact",
   animations: true,

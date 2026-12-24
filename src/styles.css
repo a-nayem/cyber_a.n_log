@@ -118,12 +118,98 @@
   --tile: oklch(0.285 0.007 322); /* nested rows and tiles inside panels */
 }
 
-/* The only alternate accent: champagne instead of cyan. */
-.dark[data-accent="champagne"] {
-  --primary: oklch(0.798 0.056 77);
-  --primary-foreground: oklch(0.2 0.02 70);
-  --ring: oklch(0.798 0.056 77);
-  --success: oklch(0.798 0.056 77);
+/* Dusk & Sand is the base palette above. The others override the same tokens. */
+/* Palette: Arctic Harbor - navy to ice blue */
+.dark[data-palette="arctic"] {
+  --background: oklch(0.23 0.042 251);
+  --foreground: oklch(0.948 0.009 232);
+  --card: oklch(0.274 0.046 249);
+  --card-foreground: oklch(0.948 0.009 232);
+  --popover: oklch(0.338 0.06 247);
+  --popover-foreground: oklch(0.948 0.009 232);
+  --primary: oklch(0.769 0.064 236);
+  --primary-foreground: oklch(0.183 0.03 251);
+  --secondary: oklch(0.274 0.046 249);
+  --secondary-foreground: oklch(0.948 0.009 232);
+  --muted: oklch(0.308 0.053 247);
+  --muted-foreground: oklch(0.787 0.028 234);
+  --faint: oklch(0.666 0.045 242);
+  --accent: oklch(0.338 0.058 247);
+  --accent-foreground: oklch(0.948 0.009 232);
+  --champagne: oklch(0.787 0.028 234);
+  --destructive: oklch(0.721 0.107 27);
+  --destructive-foreground: oklch(0.18 0.02 25);
+  --success: oklch(0.769 0.064 236);
+  --warning: oklch(0.814 0.062 79);
+  --border: oklch(0.379 0.059 246);
+  --input: oklch(0.415 0.061 246);
+  --ring: oklch(0.769 0.064 236);
+  --sidebar: oklch(0.183 0.03 251);
+  --field: oklch(0.204 0.034 250);
+  --hover: oklch(0.338 0.058 247);
+  --tile: oklch(0.308 0.053 247);
+}
+
+/* Palette: Fjord Teal - deep sea with bright aqua */
+.dark[data-palette="fjord"] {
+  --background: oklch(0.241 0.04 237);
+  --foreground: oklch(0.957 0.015 207);
+  --card: oklch(0.289 0.046 232);
+  --card-foreground: oklch(0.957 0.015 207);
+  --popover: oklch(0.358 0.057 229);
+  --popover-foreground: oklch(0.957 0.015 207);
+  --primary: oklch(0.804 0.107 205);
+  --primary-foreground: oklch(0.228 0.038 225);
+  --secondary: oklch(0.289 0.046 232);
+  --secondary-foreground: oklch(0.957 0.015 207);
+  --muted: oklch(0.321 0.049 226);
+  --muted-foreground: oklch(0.798 0.037 212);
+  --faint: oklch(0.659 0.049 214);
+  --accent: oklch(0.353 0.052 223);
+  --accent-foreground: oklch(0.957 0.015 207);
+  --champagne: oklch(0.865 0.073 175);
+  --destructive: oklch(0.738 0.128 28);
+  --destructive-foreground: oklch(0.18 0.02 25);
+  --success: oklch(0.829 0.119 168);
+  --warning: oklch(0.836 0.084 81);
+  --border: oklch(0.387 0.056 228);
+  --input: oklch(0.46 0.066 223);
+  --ring: oklch(0.804 0.107 205);
+  --sidebar: oklch(0.208 0.033 236);
+  --field: oklch(0.231 0.036 231);
+  --hover: oklch(0.353 0.052 223);
+  --tile: oklch(0.321 0.049 226);
+}
+
+/* Palette: Ember - warm charcoal, copper and amber */
+.dark[data-palette="ember"] {
+  --background: oklch(0.222 0.007 48);
+  --foreground: oklch(0.936 0.016 68);
+  --card: oklch(0.258 0.011 48);
+  --card-foreground: oklch(0.936 0.016 68);
+  --popover: oklch(0.296 0.014 48);
+  --popover-foreground: oklch(0.936 0.016 68);
+  --primary: oklch(0.703 0.116 50);
+  --primary-foreground: oklch(0.206 0.034 44);
+  --secondary: oklch(0.258 0.011 48);
+  --secondary-foreground: oklch(0.936 0.016 68);
+  --muted: oklch(0.279 0.013 52);
+  --muted-foreground: oklch(0.76 0.026 65);
+  --faint: oklch(0.641 0.023 67);
+  --accent: oklch(0.296 0.014 48);
+  --accent-foreground: oklch(0.936 0.016 68);
+  --champagne: oklch(0.832 0.1 83);
+  --destructive: oklch(0.691 0.129 28);
+  --destructive-foreground: oklch(0.18 0.02 25);
+  --success: oklch(0.805 0.087 123);
+  --warning: oklch(0.832 0.1 83);
+  --border: oklch(0.354 0.019 50);
+  --input: oklch(0.393 0.024 60);
+  --ring: oklch(0.703 0.116 50);
+  --sidebar: oklch(0.191 0.008 48);
+  --field: oklch(0.2 0.008 48);
+  --hover: oklch(0.296 0.014 48);
+  --tile: oklch(0.279 0.013 52);
 }
 
 html {
@@ -285,6 +371,120 @@ html[data-anim="off"] *::after {
     border-color: var(--ring);
     box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 22%, transparent);
   }
+}
+
+/* ---------- look: Glass ---------- */
+/*
+ * The second look. Same tokens as everything else (so every palette works), different surfaces:
+ * larger squircle radii, frosted translucent panels with a light blur, a faint luminous border,
+ * a soft diagonal light across the backdrop, and primary buttons with a gentle lift. Rules sit
+ * outside any @layer on purpose so they win over the utility classes they restyle.
+ */
+html[data-look="glass"] {
+  --radius: 1rem;
+  --corner-curve: 1.5;
+}
+
+html[data-look="glass"] .page-backdrop {
+  background-image:
+    url("./assets/grain.svg"),
+    linear-gradient(
+      118deg,
+      transparent 18%,
+      color-mix(in oklab, var(--primary) 9%, transparent) 38%,
+      transparent 58%
+    ),
+    radial-gradient(
+      60rem 34rem at 12% -8%,
+      color-mix(in oklab, var(--primary) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      50rem 32rem at 100% 105%,
+      color-mix(in oklab, var(--champagne) 9%, transparent),
+      transparent 70%
+    );
+  background-size:
+    220px 220px,
+    auto,
+    auto,
+    auto;
+  background-position:
+    0 0,
+    0 0,
+    0 0,
+    0 0;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
+}
+
+html[data-look="glass"] .bg-card {
+  background-color: color-mix(in oklab, var(--card) 58%, transparent);
+  background-image: linear-gradient(
+    158deg,
+    oklch(1 0 0 / 0.07) 0%,
+    oklch(1 0 0 / 0.015) 46%,
+    oklch(0 0 0 / 0.1) 100%
+  );
+  background-size: auto;
+  border-color: oklch(1 0 0 / 0.085);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.08),
+    inset 0 0 0 1px oklch(1 0 0 / 0.015),
+    0 18px 40px -22px oklch(0 0 0 / 0.7);
+}
+
+html[data-look="glass"] .bg-popover {
+  background-color: color-mix(in oklab, var(--popover) 88%, transparent);
+  border-color: oklch(1 0 0 / 0.1);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+}
+
+html[data-look="glass"] .bg-sidebar {
+  background-color: color-mix(in oklab, var(--sidebar) 72%, transparent);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border-color: oklch(1 0 0 / 0.07);
+}
+
+html[data-look="glass"] .bg-tile,
+html[data-look="glass"] .bg-field {
+  background-color: color-mix(in oklab, var(--tile) 46%, transparent);
+  border-color: oklch(1 0 0 / 0.07);
+}
+
+html[data-look="glass"] .well {
+  background: color-mix(in oklab, var(--field) 70%, transparent);
+  border-color: oklch(1 0 0 / 0.1);
+}
+
+html[data-look="glass"] .pill-dark {
+  background: oklch(1 0 0 / 0.05);
+  border-color: oklch(1 0 0 / 0.1);
+}
+html[data-look="glass"] .pill-dark:hover {
+  background: oklch(1 0 0 / 0.09);
+}
+html[data-look="glass"] .pill-outline {
+  border-color: oklch(1 0 0 / 0.14);
+}
+
+html[data-look="glass"] .brand-fill {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--primary) 90%, white),
+    var(--primary)
+  );
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.35),
+    0 8px 20px -10px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+html[data-look="glass"] .brand-fade {
+  background: color-mix(in oklab, var(--primary) 15%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 32%, transparent);
 }
 
 html[data-bg="plain"] .page-backdrop {

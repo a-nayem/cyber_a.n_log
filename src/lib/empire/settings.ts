@@ -15,12 +15,15 @@ function merge(raw: unknown): Settings {
     baselines: { ...DEFAULT_SETTINGS.baselines, ...(r.baselines ?? {}) },
   };
   // Appearance values from earlier looks (mauve, purple, navy ...) read back as the current defaults.
-  const accent = merged.accent === "champagne" ? "champagne" : "cyan";
+  const look = merged.look === "glass" ? "glass" : "dusk";
+  const palette =
+    (["dusk", "arctic", "fjord", "ember"] as const).find((p) => p === merged.palette) ?? "dusk";
   const background = merged.background === "plain" ? "plain" : "dunes";
   // A pasted profile link was saved as the username before; read it back as the bare username.
   return {
     ...merged,
-    accent,
+    look,
+    palette,
     background,
     githubUsername: normalizeGithubUsername(String(merged.githubUsername ?? "")),
   };
