@@ -21,6 +21,12 @@ import {
 
 import { cn } from "@/lib/utils";
 import { useRows } from "@/lib/empire/db";
+import { useSettings } from "@/lib/empire/settings";
+
+/** True when the Glass look is active; components change their structure, not just colours. */
+export function useGlass() {
+  return useSettings().settings.look === "glass";
+}
 
 export const PIN_ICON_MAP: Record<string, LucideIcon> = {
   link: Link2,
@@ -40,6 +46,7 @@ export const PIN_ICON_MAP: Record<string, LucideIcon> = {
 };
 
 export function PinStrip({ page }: { page: string }) {
+  const glass = useGlass();
   const { data } = useRows("pins", "sort_order");
   const pins = (data ?? []).filter((p) => p.page === page && p.visible).slice(0, 12);
   if (pins.length === 0) return null;
@@ -53,7 +60,12 @@ export function PinStrip({ page }: { page: string }) {
             href={p.url}
             target="_blank"
             rel="noreferrer"
-            className="pill-outline inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs text-foreground/85 transition-colors duration-150 hover:bg-hover hover:text-foreground"
+            className={cn(
+              "inline-flex items-center gap-1.5 text-foreground/85 transition-colors duration-150 hover:text-foreground",
+              glass
+                ? "h-9 rounded-full border border-white/10 bg-white/5 px-4 text-[13px] hover:bg-white/10"
+                : "pill-outline h-8 rounded-md px-3 text-xs hover:bg-hover",
+            )}
           >
             <Icon className="size-3.5 shrink-0" />
             {p.label}
@@ -102,6 +114,27 @@ export function Panel({
   children: ReactNode;
   className?: string;
 }) {
+  const glass = useGlass();
+  if (glass) {
+    return (
+      <section className={cn("rounded-3xl border bg-card p-6", className)}>
+        {title ? (
+          <div className="mb-5 flex items-center justify-between gap-3">
+            <h2 className="min-w-0 truncate text-xl font-normal tracking-tight">{title}</h2>
+            <div className="flex shrink-0 items-center gap-2">
+              {aside}
+              {Icon ? (
+                <span className="grid size-10 place-items-center rounded-2xl border border-white/10 bg-white/5 text-muted-foreground">
+                  <Icon className="size-[18px]" aria-hidden />
+                </span>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
+        {children}
+      </section>
+    );
+  }
   return (
     <section className={cn("rounded-3xl border bg-card", className)}>
       {title ? (
@@ -129,6 +162,7 @@ export function Tag({
   children: ReactNode;
   tone?: "muted" | "primary" | "champagne" | "warning" | "success" | "danger";
 }) {
+  const glass = useGlass();
   const tones = {
     muted: "border-input/70 text-muted-foreground",
     primary: "border-primary/35 bg-primary/10 text-primary",
@@ -137,11 +171,21 @@ export function Tag({
     success: "border-success/35 bg-success/10 text-success",
     danger: "border-destructive/40 bg-destructive/10 text-destructive",
   };
+  const soft = {
+    muted: "bg-white/8 text-muted-foreground",
+    primary: "bg-primary/15 text-primary",
+    champagne: "bg-champagne/15 text-champagne",
+    warning: "bg-warning/15 text-warning",
+    success: "bg-success/15 text-success",
+    danger: "bg-destructive/15 text-destructive",
+  };
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] leading-4 font-medium whitespace-nowrap",
-        tones[tone],
+        "inline-flex items-center text-[11px] leading-4 font-medium whitespace-nowrap",
+        glass
+          ? cn("rounded-full px-2.5 py-1", soft[tone])
+          : cn("rounded-md border px-2 py-0.5", tones[tone]),
       )}
     >
       {children}
@@ -173,6 +217,7 @@ export function Bar({
   max: number;
   tone?: "primary" | "champagne" | "success" | "muted";
 }) {
+  const glass = useGlass();
   const pct = max <= 0 ? 0 : Math.min(100, Math.round((value / max) * 100));
   const bg =
     tone === "champagne"
@@ -184,13 +229,19 @@ export function Bar({
           : "bg-primary";
   return (
     <div
-      className="h-1.5 w-full overflow-hidden rounded-full bg-border"
+      className={cn(
+        "w-full overflow-hidden rounded-full",
+        glass ? "h-2 bg-white/8" : "h-1.5 bg-border",
+      )}
       role="progressbar"
       aria-valuenow={pct}
       aria-valuemin={0}
       aria-valuemax={100}
     >
-      <div className={cn("h-full rounded-full", bg)} style={{ width: `${pct}%` }} />
+      <div
+        className={cn("h-full rounded-full", bg, glass && "glass-glow")}
+        style={{ width: `${pct}%` }}
+      />
     </div>
   );
 }
@@ -210,7 +261,7 @@ export function Disconnected({ name, hint }: { name: string; hint: string }) {
 export const stamp = (iso: string) => format(new Date(iso), "d MMM, HH:mm");
 export const day = (d: string) => format(new Date(`${d}T00:00:00`), "d MMM yyyy");
 
-/** Compact flat statistic: marker, label, prominent tabular value, optional real supporting context. */
+/** Statistic. Dusk: a flat row. Glass: a tile with the label on top, a large light number and a status pill. */
 export function StatCard({
   icon: Icon,
   label,
@@ -228,6 +279,39 @@ export function StatCard({
   flag?: string;
   className?: string;
 }) {
+  const glass = useGlass();
+  if (glass) {
+    return (
+      <div
+        className={cn(
+          "flex min-h-40 flex-col justify-between gap-4 rounded-3xl border bg-tile p-5",
+          flag && "border-warning/40",
+          className,
+        )}
+      >
+        <div className="flex items-start justify-between gap-3">
+          <p className="text-sm text-muted-foreground">{label}</p>
+          <Icon className="size-[18px] shrink-0 text-muted-foreground" aria-hidden />
+        </div>
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <p className="text-5xl leading-none font-light tracking-tight tabular-nums">
+              {value}
+              {of !== undefined ? (
+                <span className="ml-1.5 text-base font-normal text-muted-foreground">/ {of}</span>
+              ) : null}
+            </p>
+            {flag ? (
+              <Tag tone="warning">{flag}</Tag>
+            ) : note ? (
+              <Tag tone="primary">{note}</Tag>
+            ) : null}
+          </div>
+          {of !== undefined ? <Bar value={value} max={of} /> : null}
+        </div>
+      </div>
+    );
+  }
   return (
     <div
       className={cn(

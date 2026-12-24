@@ -15,7 +15,16 @@ const MIN = 60_000;
 export function useIntegrationStatus() {
   return useQuery({
     queryKey: ["integrations", "status"],
-    queryFn: () => getIntegrationStatus(),
+    queryFn: async () => {
+      const status = await getIntegrationStatus();
+      // A server function that answers with nothing means the request never reached its handler.
+      if (!status) {
+        throw new Error(
+          "The integrations service returned no data. Check that the latest deploy finished and that SUPABASE_SERVICE_ROLE_KEY is set on Vercel.",
+        );
+      }
+      return status;
+    },
     staleTime: 5 * MIN,
     retry: false,
     refetchOnWindowFocus: false,

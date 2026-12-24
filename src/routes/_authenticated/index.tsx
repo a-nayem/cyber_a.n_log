@@ -1,12 +1,31 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { ArcGauge } from "@/components/empire/ArcGauge";
 import { GlobalSearch, useQuickActions } from "@/components/empire/AppShell";
 import { UpcomingEvents } from "@/components/empire/integrations";
 import { useChecklist } from "@/components/empire/Checklist";
-import { Activity, CalendarDays, Github, SquareCheck, Send, Terminal, Zap } from "lucide-react";
+import {
+  Activity,
+  CalendarDays,
+  Gauge,
+  Github,
+  SquareCheck,
+  Send,
+  Terminal,
+  Zap,
+} from "lucide-react";
 
-import { Empty, Panel, PinStrip, SourceTag, StatCard, stamp, Tag } from "@/components/empire/ui";
+import {
+  Empty,
+  Panel,
+  PinStrip,
+  SourceTag,
+  StatCard,
+  stamp,
+  Tag,
+  useGlass,
+} from "@/components/empire/ui";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useDb, useRows } from "@/lib/empire/db";
@@ -151,6 +170,7 @@ function Focus({ metrics, started }: { metrics: WeeklyMetric[]; started: boolean
 
 function HomePage() {
   const { settings } = useSettings();
+  const glass = useGlass();
   const { data: session } = useSession();
   const tasks = useRows("tasks");
   const daily = useChecklist("daily");
@@ -209,37 +229,77 @@ function HomePage() {
       </div>
       <PinStrip page="home" />
 
-      <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="flex flex-col gap-3">
-          <StatCard
-            icon={Terminal}
-            label="Rooms completed this week"
-            value={rooms?.actual ?? 0}
-            of={rooms?.target ?? 21}
-            {...(behind?.key === "security_lab" ? { flag: "Furthest behind" } : {})}
-          />
-          <StatCard
-            icon={Send}
-            label="Outreach sent this week"
-            value={outreach?.actual ?? 0}
-            of={outreach?.target ?? 35}
-            {...(behind?.key === "outreach" ? { flag: "Furthest behind" } : {})}
-          />
-          <StatCard
-            icon={CalendarDays}
-            label="Days remaining in the sprint"
-            value={sprint.remaining}
-            {...(sprint.started
-              ? {}
-              : {
-                  note: `Sprint starts in ${sprint.untilStart} day${sprint.untilStart === 1 ? "" : "s"}`,
-                })}
-          />
+      {glass ? (
+        <Panel title="Overview" icon={Gauge}>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <StatCard
+              icon={Terminal}
+              label="Rooms completed this week"
+              value={rooms?.actual ?? 0}
+              of={rooms?.target ?? 21}
+              {...(behind?.key === "security_lab" ? { flag: "Furthest behind" } : {})}
+            />
+            <StatCard
+              icon={Send}
+              label="Outreach sent this week"
+              value={outreach?.actual ?? 0}
+              of={outreach?.target ?? 35}
+              {...(behind?.key === "outreach" ? { flag: "Furthest behind" } : {})}
+            />
+            <StatCard
+              icon={CalendarDays}
+              label="Days remaining in the sprint"
+              value={sprint.remaining}
+              {...(sprint.started
+                ? {}
+                : {
+                    note: `Sprint starts in ${sprint.untilStart} day${sprint.untilStart === 1 ? "" : "s"}`,
+                  })}
+            />
+            <div className="flex min-h-40 flex-col justify-between gap-2 rounded-3xl border bg-tile p-5">
+              <div className="flex items-start justify-between gap-3">
+                <p className="text-sm text-muted-foreground">Today&apos;s progress</p>
+                <Gauge className="size-[18px] shrink-0 text-muted-foreground" aria-hidden />
+              </div>
+              <div className="flex justify-center">
+                <ArcGauge percent={percent} />
+              </div>
+            </div>
+          </div>
+        </Panel>
+      ) : (
+        <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div className="flex flex-col gap-3">
+            <StatCard
+              icon={Terminal}
+              label="Rooms completed this week"
+              value={rooms?.actual ?? 0}
+              of={rooms?.target ?? 21}
+              {...(behind?.key === "security_lab" ? { flag: "Furthest behind" } : {})}
+            />
+            <StatCard
+              icon={Send}
+              label="Outreach sent this week"
+              value={outreach?.actual ?? 0}
+              of={outreach?.target ?? 35}
+              {...(behind?.key === "outreach" ? { flag: "Furthest behind" } : {})}
+            />
+            <StatCard
+              icon={CalendarDays}
+              label="Days remaining in the sprint"
+              value={sprint.remaining}
+              {...(sprint.started
+                ? {}
+                : {
+                    note: `Sprint starts in ${sprint.untilStart} day${sprint.untilStart === 1 ? "" : "s"}`,
+                  })}
+            />
+          </div>
+          <div className="flex items-center justify-center rounded-3xl border bg-card p-4">
+            <ProgressCircle percent={percent} />
+          </div>
         </div>
-        <div className="flex items-center justify-center rounded-3xl border bg-card p-4">
-          <ProgressCircle percent={percent} />
-        </div>
-      </div>
+      )}
 
       <div className="grid gap-3 lg:grid-cols-3">
         <Panel title="Upcoming Events" icon={CalendarDays}>
@@ -253,9 +313,12 @@ function HomePage() {
                 : "Nothing recorded yet. Completed tasks and GitHub activity appear here."}
             </Empty>
           ) : (
-            <ul className="divide-y">
+            <ul className={glass ? "space-y-2" : "divide-y"}>
               {activity.map((a) => (
-                <li key={a.key} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 py-1.5">
+                <li
+                  key={a.key}
+                  className={`grid grid-cols-[minmax(0,1fr)_auto] gap-2 ${glass ? "rounded-2xl bg-tile px-3.5 py-3" : "py-1.5"}`}
+                >
                   <div className="flex min-w-0 items-start gap-2">
                     {a.source === "GitHub" ? (
                       <Github
@@ -295,7 +358,11 @@ function HomePage() {
             <p className="mt-2 text-xs text-muted-foreground">GitHub: {events.error.message}</p>
           ) : null}
         </Panel>
-        <Panel title="Focus for Today" icon={Zap} className="border-l-2 border-l-primary">
+        <Panel
+          title="Focus for Today"
+          icon={Zap}
+          className={glass ? "" : "border-l-2 border-l-primary"}
+        >
           {week.loading ? (
             <Empty>Loading…</Empty>
           ) : (
